@@ -141,9 +141,7 @@ input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:tex
 .feat-badge{width:48px;height:48px;border-radius:50%;background:var(--bg);border:1.5px solid var(--gs);display:grid;place-items:center;font-size:1.2rem;flex:none;overflow:hidden;padding:0;box-shadow:0 4px 12px rgba(3,46,36,.1)}
 .feat-badge img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
 .creator-card{
-  background:
-    linear-gradient(160deg,rgba(3,46,36,.72),rgba(3,46,36,.88) 55%,rgba(3,46,36,.94)),
-    url('https://lh3.googleusercontent.com/d/1xohDIkKKGR3rkDY127NUSP2WPfsVZguy') center center / 100% 100% no-repeat;
+  background:linear-gradient(160deg,#0a6a50,#032e24 55%,#021a14);
   border:1.5px solid var(--gold);
   border-radius:28px;
   padding:28px 22px;
@@ -153,6 +151,9 @@ input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:tex
   margin-bottom:18px;
   position:relative;
   overflow:hidden;
+}
+[data-theme=zellige] .creator-card{
+  background:linear-gradient(160deg,#8b5a2b,#1a1208 60%,#0f0a05);
 }
 .creator-card small{font-size:.82rem;color:var(--gold2);font-weight:700;display:block;margin-bottom:8px;text-align:right;width:100%}
 .creator-card h2{font-family:'Amiri',serif;font-size:2.05rem;font-weight:700;color:#fff;margin-bottom:14px;text-shadow:0 2px 12px rgba(0,0,0,.4)}
@@ -1458,6 +1459,155 @@ body.has-offline .app{padding-top:34px}
   backdrop-filter:blur(6px);
 }
 
+
+/* استمارة الحجز على ثيم الزليج — ذهب غامق واضح */
+[data-theme=zellige] .form-elegant label,
+[data-theme=zellige] #bookForm label,
+[data-theme=zellige] #ratingForm label,
+[data-theme=zellige] #subscribeForm label,
+[data-theme=zellige] #receiptForm label{
+  color:#6b4e16!important;
+  font-weight:800!important;
+  text-shadow:none!important;
+}
+[data-theme=zellige] .form-elegant .form-notice,
+[data-theme=zellige] #bookForm .form-notice{
+  color:#5c4210!important;
+  background:rgba(201,162,75,.22)!important;
+  border-color:#a67c2a!important;
+}
+[data-theme=zellige] .form-elegant .price-calc-head,
+[data-theme=zellige] .form-elegant .price-calc-breakdown,
+[data-theme=zellige] .form-elegant .note{
+  color:#5c4210!important;
+}
+[data-theme=zellige] .form-elegant .price-calc-total span{
+  color:#4a360c!important;
+}
+[data-theme=zellige] .form-elegant .price-calc-total b{
+  color:#8b6914!important;
+}
+[data-theme=zellige] .form-elegant .price-calc-box{
+  background:rgba(255,248,230,.92)!important;
+  border-color:rgba(139,90,43,.4)!important;
+}
+[data-theme=zellige] .form-elegant .fg input,
+[data-theme=zellige] .form-elegant .fg select{
+  color:#1a1208!important;
+  background:rgba(255,252,245,.98)!important;
+  border-color:rgba(139,90,43,.45)!important;
+}
+[data-theme=zellige] .form-elegant{
+  /* إن كانت خلفية الاستمارة داكنة، نجعل طبقة أوضح للنصوص */
+  color:#1a1208;
+}
+[data-theme=zellige] .hostel-fixed-badge b{
+  color:#f5e6a8!important;
+}
+[data-theme=zellige] .hostel-fixed-badge small{
+  color:#e6c978!important;
+}
+
+
+/* أيقونة البطاقة الذكية في الشريط العلوي */
+.header-actions{display:flex;align-items:center;gap:8px}
+.smart-header-btn{
+  width:34px;height:34px;border-radius:12px;padding:0;overflow:hidden;
+  border:1.5px solid rgba(230,201,120,.65);
+  background:rgba(3,46,36,.4);
+  display:grid;place-items:center;
+  box-shadow:0 4px 12px rgba(0,0,0,.22);
+  animation:smartBlink 6s ease-in-out infinite;
+}
+.smart-header-btn img{width:100%;height:100%;object-fit:cover;display:block}
+@keyframes smartBlink{
+  0%,66.6%{opacity:1;transform:scale(1);visibility:visible}
+  66.7%,100%{opacity:0;transform:scale(.85);visibility:hidden}
+}
+
+/* نشاطات شبابية */
+.act-grid{display:grid;gap:14px}
+.act-card{
+  background:var(--card);border:1.5px solid var(--gs);border-radius:22px;
+  overflow:hidden;box-shadow:var(--sh);
+}
+.act-card img{width:100%;height:200px;object-fit:cover;display:block;background:var(--e50)}
+.act-card .act-body{padding:14px 16px 16px}
+.act-card .act-tag{
+  display:inline-block;padding:3px 10px;border-radius:999px;font-size:.68rem;font-weight:800;
+  background:rgba(201,162,75,.15);color:var(--e7);border:1px solid var(--gs);margin-bottom:8px;
+}
+.act-card h3{font-size:.95rem;font-weight:800;margin-bottom:6px;color:var(--text)}
+.act-card p{font-size:.82rem;line-height:1.7;color:var(--muted);font-weight:600}
+.act-banner{
+  border-radius:20px;padding:16px 18px;margin-bottom:14px;color:#fff;
+  background:linear-gradient(135deg,rgba(3,46,36,.88),rgba(6,95,70,.82));
+  border:1.5px solid var(--gold);box-shadow:var(--sh);
+}
+.act-banner b{display:block;font-size:.98rem;font-weight:800;margin-bottom:4px}
+.act-banner span{font-size:.8rem;opacity:.92;line-height:1.6;font-weight:600}
+
+/* سجل الاقتراحات */
+.sug-stars{display:flex;gap:10px;font-size:1.6rem;color:var(--gold);cursor:pointer;justify-content:center;padding:6px 0 4px}
+.sug-stars i{transition:transform .15s}
+.sug-stars i:active{transform:scale(1.15)}
+
+
+/* النظام الداخلي — أقسام قابلة للطي */
+.rules-tools{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.rules-tools button{
+  flex:1;min-width:90px;background:var(--e50);color:var(--e7);border:1.5px solid var(--gs);
+  border-radius:999px;padding:9px 12px;font:700 .78rem inherit;cursor:pointer;
+}
+.rules-tools button:active{transform:scale(.97)}
+.rules-notice{
+  background:var(--e50);border:1.5px dashed var(--gold);border-radius:16px;
+  padding:12px 14px;font-size:.82rem;color:var(--muted);font-weight:600;margin-bottom:14px;line-height:1.7;
+}
+.rules-notice b{color:var(--e7)}
+.rules-acc{
+  background:var(--card);border:1px solid var(--gs);border-radius:18px;margin-bottom:10px;
+  box-shadow:var(--sh);overflow:hidden;
+}
+.rules-acc summary{
+  list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;
+  padding:13px 14px;font-weight:800;font-size:.9rem;color:var(--text);
+}
+.rules-acc summary::-webkit-details-marker{display:none}
+.rules-acc .rn{
+  flex:none;width:28px;height:28px;border-radius:50%;background:var(--e7);color:var(--gold2);
+  display:grid;place-items:center;font-size:.78rem;font-weight:800;
+}
+.rules-acc .rt{flex:1}
+.rules-acc summary::after{
+  content:"";width:8px;height:8px;border:solid var(--muted);border-width:0 2px 2px 0;
+  transform:rotate(45deg);transition:transform .2s;margin-inline-start:4px;
+}
+.rules-acc[open] summary::after{transform:rotate(-135deg)}
+.rules-acc[open] summary{border-bottom:1px dashed var(--line);color:var(--e7)}
+.rules-acc .rb{padding:10px 16px 14px}
+.rules-acc .rb ol{padding-inline-start:20px;margin:0}
+.rules-acc .rb li{font-size:.86rem;margin-bottom:6px;line-height:1.75;color:var(--text);font-weight:600}
+.rules-acc .rb li::marker{color:var(--gold);font-weight:800}
+.rules-sign{
+  margin-top:16px;background:linear-gradient(135deg,var(--e7),var(--e9));color:#fff;
+  border-radius:18px;padding:16px;text-align:center;font-size:.88rem;font-weight:600;line-height:1.7;
+}
+.rules-sign b{color:var(--gold2);display:block;font-size:1.05rem;margin-bottom:4px}
+[data-theme=zellige] .rules-acc .rn{background:#8b5a2b;color:#f5e6a8}
+[data-theme=zellige] .rules-sign{background:linear-gradient(135deg,#8b5a2b,#1a1208)}
+
+
+.act-details{
+  display:inline-flex;align-items:center;gap:8px;margin-top:12px;
+  padding:8px 16px;border-radius:999px;font-size:.82rem;font-weight:800;
+  color:var(--e7);background:rgba(201,162,75,.12);border:1.5px solid var(--gs);
+  text-decoration:none;transition:transform .15s,background .2s;
+}
+.act-details:active{transform:scale(.97)}
+.act-details i{font-size:.75rem}
+[data-theme=zellige] .act-details{color:#8b5a2b;border-color:rgba(139,90,43,.4);background:rgba(201,162,75,.18)}
+
 </style>
 </head>
 <body>
@@ -1473,9 +1623,14 @@ body.has-offline .app{padding-top:34px}
   <div class="header-top">
     <div class="menu-icon" onclick="toggleDrawer()"><i class="fa-solid fa-bars"></i></div>
     <div class="brand" data-t="brand">منصة بيوت الشباب الوطنية</div>
-    <button type="button" class="theme-fab" id="headerThemeBtn" onclick="cycleTheme()" title="الثيم الأصلي / الزليج الجزائري">
-      <img id="headerThemeImg" src="https://lh3.googleusercontent.com/d/11E-DpB1u7WjsGYAQTdgI3huYKQRXbHQC" alt="theme">
-    </button>
+    <div class="header-actions">
+      <button type="button" class="smart-header-btn" id="headerSmartBtn" onclick="openSmartCard()" title="البطاقة الذكية">
+        <img src="https://lh3.googleusercontent.com/d/1hchg-7mFliVo3xavfEqedmcuHES4TEMA" alt="البطاقة الذكية">
+      </button>
+      <button type="button" class="theme-fab" id="headerThemeBtn" onclick="cycleTheme()" title="الثيم الأصلي / الزليج الجزائري">
+        <img id="headerThemeImg" src="https://lh3.googleusercontent.com/d/11E-DpB1u7WjsGYAQTdgI3huYKQRXbHQC" alt="theme">
+      </button>
+    </div>
   </div>
   <div class="clockbox">
     <div class="analog-clock">
@@ -1535,7 +1690,7 @@ body.has-offline .app{padding-top:34px}
         <i class="fa-solid fa-chevron-left"></i>
       </div>
     </div>
-    <div class="drawer-footer"><b data-t="brand">منصة بيوت الشباب الوطنية</b> • <span>V1.0</span></div>
+    <div class="drawer-footer"><b data-t="brand">منصة بيوت الشباب الوطنية</b> • <span>V1.0.1</span></div>
   </div>
 </div>
 <main class="content">
@@ -1561,7 +1716,7 @@ body.has-offline .app{padding-top:34px}
     <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px"><div style="width:48px;height:48px;border-radius:50%;background:var(--gg);display:grid;place-items:center;font-size:1.3rem;color:var(--e9)"><i class="fa-solid fa-robot"></i></div><div><b data-t="asTitle">المساعد الذكي</b><small data-t="asSub" style="display:block;color:var(--muted)">اسألني عن أي ولاية، بيت شباب، مدير، أسعار أو أرقام — بالصوت أو الكتابة</small></div></div>
 
     <div class="avatar-frame" id="assistantAvatar" aria-hidden="true">
-      <img class="avatar-photo" id="avatarPhoto" src="https://lh3.googleusercontent.com/d/14ttstZWQdlNQpJXLvfC6HGiLCaSihcqO" alt="المساعد الذكي" loading="lazy">
+      <img class="avatar-photo" id="avatarPhoto" src="https://lh3.googleusercontent.com/d/1XPqYEVBMO_95gcggwqqPVcJUslFDrrNX" alt="المساعد الذكي" loading="lazy">
       <div class="avatar-label" id="avatarLabel">المساعد الذكي</div>
     </div>
 
@@ -1741,46 +1896,157 @@ body.has-offline .app{padding-top:34px}
         <div class="feat-row"><div class="feat-txt"><b data-t="feat7t">المفضلة والوضع الليلي</b><small data-t="feat7d">احفظ ما يعجبك وتصفح براحة تامة في أي وقت.</small></div><div class="feat-badge"><img src="https://lh3.googleusercontent.com/d/1kQXenwA2rUyuJ4y5z1N4Q5Zb4mXFRknY" alt="" loading="lazy"/></div></div>
       </div>
     </div>
-    <div class="creator-card"><small data-t="creatorBy">تصميم وإعداد</small><h2>رياح جمال الدين</h2><div class="creator-badge" data-t="creatorRole">إطار إداري تابع لوزارة الشباب</div></div>
+    <div class="creator-card"><small data-t="creatorBy">تصميم وإعداد</small><h2>R.Djamel Eddine</h2><div class="creator-badge" data-t="creatorRole">إطار إداري تابع لوزارة الشباب</div></div>
     <div class="about-card" style="padding-bottom:20px"><h3 data-t="appInfo">معلومات التطبيق</h3>
       <div class="app-info-grid">
-        <div class="app-info-box"><span data-t="infoVer">الإصدار</span><b>1.0</b></div>
-        <div class="app-info-box"><span data-t="infoOrg">الجهة</span><b data-t="ministry">وزارة الشباب</b></div>
+        <div class="app-info-box"><span data-t="infoVer">الإصدار</span><b>V1.0.1</b></div>
+        <div class="app-info-box"><span data-t="infoOrg">الجهة</span><b>صفحة بيوت الشباب الوطنية</b></div>
         <div class="app-info-box"><span data-t="infoScope">النطاق</span><b data-t="infoScopeV">كل ولايات الجزائر (58)</b></div>
         <div class="app-info-box"><span data-t="infoYear">السنة</span><b>2026</b></div>
       </div>
     </div>
-    <div style="text-align:center;font-size:.78rem;color:var(--muted);font-weight:700;padding:12px 0 24px" data-t="copyright">جميع الحقوق محفوظة © 2026 · رياح جمال الدين</div>
+    <div style="text-align:center;font-size:.78rem;color:var(--muted);font-weight:700;padding:12px 0 24px" data-t="copyright">جميع الحقوق محفوظة © 2026 · R.Djamel Eddine</div>
   </div>
 </div>
 <div class="sub" id="pRules">
   <div class="sub-head"><div class="sub-title"><span class="head-icon-box" id="ico_pRules"><img src="https://lh3.googleusercontent.com/d/1-Z1H2V90VJMB0kp83sIU66xrj4EZ_QC3" alt="" loading="lazy"/></span><span data-t="menuRules">القانون الداخلي</span></div><div class="ib" onclick="closeSubs()"><i class="fa-solid fa-xmark"></i></div></div>
-  <div class="sub-body"><div class="content-card">
-    <h3 data-t="rulesTitle">القانون الداخلي لبيوت الشباب</h3>
-    <p data-t="rulesIntro">يهدف هذا النظام إلى ضمان إقامة مريحة وآمنة لجميع النزلاء، والحفاظ على جودة الخدمات والمرافق في بيوت الشباب الوطنية عبر التراب الوطني.</p>
-    <ul>
-      <li data-t="r1">الالتزام بمواعيد الدخول والخروج المحددة من إدارة البيت، مع إشعار مسبق في حالة التأخير.</li>
-      <li data-t="r2">المحافظة على نظافة الغرف والمرافق المشتركة، وعدم إتلاف الممتلكات أو الأثاث.</li>
-      <li data-t="r3">احترام خصوصية النزلاء الآخرين وتجنب الضوضاء بعد الساعة 22:00.</li>
-      <li data-t="r4">يُمنع التدخين داخل الغرف والمساحات المغلقة، ويُسمح به فقط في الأماكن المخصصة.</li>
-      <li data-t="r5">يُحظر إدخال المواد المحظورة أو الأسلحة أو أي مواد تشكل خطراً على السلامة.</li>
-      <li data-t="r6">تسجيل بيانات النزيل كاملة عند الوصول وتقديم بطاقة الهوية أو جواز السفر.</li>
-      <li data-t="r7">احترام تعليمات الموظفين والمديرين والتعاون معهم لضمان سير الإقامة بسلاسة.</li>
-      <li data-t="r8">في حالة مخالفة هذه القواعد، تحتفظ الإدارة بحق إنهاء الإقامة دون استرداد الرسوم.</li>
-    </ul>
-    <p style="margin-top:16px;font-size:.82rem;color:var(--muted)" data-t="rulesNote">هذا النظام صادر وفقاً لتوجيهات وزارة الشباب ويُطبَّق في جميع بيوت الشباب المسجّلة.</p>
-  </div></div>
+  <div class="sub-body">
+    <div class="content-card" style="padding-bottom:20px">
+      <h3 data-t="rulesTitle">النظام الداخلي لبيوت الشباب</h3>
+      <div class="rules-notice"><b>تنبيه:</b> هذا نص نموذجي يلخص القواعد المعتادة في بيوت الشباب. يُستبدل بالنص الرسمي المعتمد من وزارة الشباب قبل النشر، وتبقى الأولوية للنص الرسمي عند أي اختلاف.</div>
+      <div class="rules-tools">
+        <button type="button" onclick="document.querySelectorAll('#pRules details').forEach(d=>d.open=true)">فتح الكل</button>
+        <button type="button" onclick="document.querySelectorAll('#pRules details').forEach(d=>d.open=false)">طي الكل</button>
+      </div>
+
+      <details class="rules-acc" open>
+        <summary><span class="rn">1</span><span class="rt">أحكام عامة</span></summary>
+        <div class="rb"><ol>
+          <li>يحدد هذا النظام قواعد الإقامة والاستفادة من خدمات بيوت الشباب والتزامات النزلاء والإدارة.</li>
+          <li>بيت الشباب مؤسسة عمومية موجهة للإيواء والاستقبال والسياحة الشبابية، ويُسيَّر وفق التنظيم المعمول به.</li>
+          <li>يُعد الحجز أو الدخول إلى المؤسسة قبولًا بأحكام هذا النظام والتزامًا باحترامه.</li>
+          <li>يُعلَّق هذا النظام في مكان ظاهر بمدخل المؤسسة وتُسلَّم نسخة منه لكل نزيل عند الطلب.</li>
+        </ol></div>
+      </details>
+
+      <details class="rules-acc">
+        <summary><span class="rn">2</span><span class="rt">شروط القبول والإقامة</span></summary>
+        <div class="rb"><ol>
+          <li>تُقدَّم بطاقة التعريف الوطنية أو جواز السفر أو وثيقة رسمية سارية عند التسجيل، وتُسجَّل بيانات كل نزيل في سجل الإقامة.</li>
+          <li>يُقبل القاصرون مرفقين بوليّهم أو بترخيص مكتوب وفق ما تحدده الإدارة.</li>
+          <li>تُخصَّص أجنحة وغرف منفصلة للذكور والإناث، وتُخصَّص أجنحة للعائلات متى توفرت.</li>
+          <li>يُمنح السرير أو الغرفة حسب الأسبقية في الحجز وتوفر الأماكن.</li>
+          <li>تحتفظ الإدارة بحق رفض الإقامة أو إنهائها عند الإخلال بهذا النظام.</li>
+        </ol></div>
+      </details>
+
+      <details class="rules-acc">
+        <summary><span class="rn">3</span><span class="rt">الحجز والتسعيرة</span></summary>
+        <div class="rb"><ol>
+          <li>سعر المبيت حسب التسعيرة المعلنة لكل مؤسسة، ويُدفع عند الوصول أو وفق ما تحدده الإدارة.</li>
+          <li>يتم الحجز عبر الاستمارة الإلكترونية أو بالاتصال المباشر بإدارة المؤسسة، ولا يُعتبر مؤكدًا إلا بعد تأكيد الإدارة.</li>
+          <li>يُسلَّم للنزيل وصل يثبت الدفع والمدة المحجوزة.</li>
+          <li>يُبلَّغ بإلغاء الحجز أو تعديله في أقرب وقت ممكن حتى يتاح المكان لغيره.</li>
+          <li>تمديد الإقامة مرهون بتوفر الأماكن وموافقة الإدارة.</li>
+        </ol></div>
+      </details>
+
+      <details class="rules-acc">
+        <summary><span class="rn">4</span><span class="rt">مواعيد الدخول والخروج</span></summary>
+        <div class="rb"><ol>
+          <li>تحدد الإدارة أوقات الاستقبال والدخول والخروج وتُعلنها بمدخل المؤسسة.</li>
+          <li>تُخلى الغرفة وتُسلَّم مفاتيحها في الموعد المحدد يوم المغادرة.</li>
+          <li>تُحترم ساعات الراحة والهدوء المعلنة، وتُغلق أبواب المؤسسة في الوقت المحدد.</li>
+          <li>يُبلَّغ الإدارة مسبقًا عند التأخر عن موعد الوصول.</li>
+        </ol></div>
+      </details>
+
+      <details class="rules-acc">
+        <summary><span class="rn">5</span><span class="rt">حقوق النزيل</span></summary>
+        <div class="rb"><ol>
+          <li>استقبال لائق وإقامة في مكان نظيف وآمن.</li>
+          <li>الاستفادة من المرافق والخدمات المعلنة للمؤسسة.</li>
+          <li>حماية بياناته الشخصية وعدم استعمالها إلا في إطار التسجيل والتنظيم.</li>
+          <li>تقديم شكوى أو اقتراح للإدارة، والحصول على رد في أجل معقول.</li>
+        </ol></div>
+      </details>
+
+      <details class="rules-acc">
+        <summary><span class="rn">6</span><span class="rt">واجبات النزيل</span></summary>
+        <div class="rb"><ol>
+          <li>احترام الآداب العامة والعاملين والنزلاء الآخرين.</li>
+          <li>المحافظة على نظافة الغرفة والمرافق المشتركة وتجهيزاتها.</li>
+          <li>الالتزام بالهدوء خاصة في أوقات الراحة.</li>
+          <li>إبلاغ الإدارة فورًا عن أي عطل أو ضرر أو حادث.</li>
+          <li>غلق الغرفة وتسليم المفتاح عند الخروج، وعدم إعارته لغير المعني.</li>
+        </ol></div>
+      </details>
+
+      <details class="rules-acc">
+        <summary><span class="rn">7</span><span class="rt">الممنوعات</span></summary>
+        <div class="rb"><ol>
+          <li>إدخال المشروبات الكحولية أو المخدرات أو تعاطيها أو الاتجار بها.</li>
+          <li>حمل الأسلحة أو المواد الخطرة أو القابلة للاشتعال.</li>
+          <li>التدخين داخل الغرف والأماكن المغلقة.</li>
+          <li>الطبخ داخل الغرف وإشعال النار أو استعمال أجهزة الطهي والتسخين غير المرخصة.</li>
+          <li>استقبال زوار في الغرف دون إذن الإدارة، أو إيواء أشخاص غير مسجلين.</li>
+          <li>الإزعاج والمشاجرة وسلوك يخل بالنظام العام.</li>
+          <li>تغيير السرير أو الغرفة أو نقل التجهيزات دون إذن.</li>
+          <li>إدخال الحيوانات إلا بترخيص من الإدارة.</li>
+        </ol></div>
+      </details>
+
+      <details class="rules-acc">
+        <summary><span class="rn">8</span><span class="rt">الممتلكات والمسؤولية</span></summary>
+        <div class="rb"><ol>
+          <li>يتحمل النزيل مسؤولية تعويض أي ضرر يلحقه بالتجهيزات أو الممتلكات.</li>
+          <li>يُنصح النزلاء بحفظ أغراضهم الثمينة، ولا تتحمل الإدارة مسؤولية ما يُفقد منها إلا في الحالات التي يحددها القانون.</li>
+          <li>تُسلَّم الأغراض المنسية للإدارة وتُحفظ مدة معقولة وفق الإجراءات المعمول بها.</li>
+        </ol></div>
+      </details>
+
+      <details class="rules-acc">
+        <summary><span class="rn">9</span><span class="rt">الصحة والنظافة والأمن</span></summary>
+        <div class="rb"><ol>
+          <li>يلتزم النزلاء بقواعد النظافة الفردية والجماعية وفرز النفايات في الأماكن المخصصة.</li>
+          <li>تُحترم تعليمات السلامة وإجراءات الإخلاء المعلنة داخل المؤسسة.</li>
+          <li>يُبلَّغ فورًا عن أي حالة مرضية معدية أو طارئة.</li>
+          <li>يحق للإدارة تفتيش الغرف بحضور النزيل عند الاقتضاء لضمان الأمن والسلامة.</li>
+        </ol></div>
+      </details>
+
+      <details class="rules-acc">
+        <summary><span class="rn">10</span><span class="rt">المخالفات والإجراءات</span></summary>
+        <div class="rb"><ol>
+          <li>يُنبَّه المخالف شفويًا ثم كتابيًا عند تكرار المخالفة.</li>
+          <li>قد تُنهى الإقامة دون تعويض في حالة المخالفات الجسيمة، مع إخطار الجهات المختصة عند الاقتضاء.</li>
+          <li>يتحمل المخالف التعويض عن الأضرار المثبتة.</li>
+          <li>لا يُقبل النزيل المطرود مجددًا إلا بقرار من إدارة المؤسسة.</li>
+        </ol></div>
+      </details>
+
+      <details class="rules-acc">
+        <summary><span class="rn">11</span><span class="rt">أحكام ختامية</span></summary>
+        <div class="rb"><ol>
+          <li>تُحل المسائل غير المنصوص عليها في هذا النظام وفق التنظيم المعمول به وتقدير إدارة المؤسسة.</li>
+          <li>يجوز لإدارة المؤسسة تحديث هذا النظام بما يتوافق مع النصوص الرسمية، مع إعلام النزلاء بالتعديلات.</li>
+        </ol></div>
+      </details>
+
+      <div class="rules-sign"><b>إقامة سعيدة</b>نشكركم على احترام النظام والمحافظة على المرفق العمومي.</div>
+    </div>
+  </div>
 </div>
 <div class="sub" id="pContact">
   <div class="sub-head"><div class="sub-title"><span class="head-icon-box" id="ico_pContact"><img src="https://lh3.googleusercontent.com/d/14Ky8fxetNs-WuuOV-8whNHoPDAJ5GOAn" alt="" loading="lazy"/></span><span data-t="menuContact">تواصل معنا</span></div><div class="ib" onclick="closeSubs()"><i class="fa-solid fa-xmark"></i></div></div>
   <div class="sub-body">
-    <div class="content-card"><h3 data-t="contactTitle">نحن هنا لمساعدتك</h3><p data-t="contactIntro">لأي استفسار حول بيوت الشباب، الحجز، أو اقتراحاتكم لتحسين الخدمة، يمكنكم التواصل معنا عبر القنوات التالية:</p></div>
+    <div class="content-card"><h3 data-t="contactTitle">نحن هنا لمساعدتك</h3><p data-t="contactIntro">لأي استفسار حول بيوت الشباب أو اقتراحاتكم لتحسين الخدمة، يمكنكم التواصل معنا عبر القنوات التالية:</p></div>
     <div class="contact-grid">
-      <a class="contact-item" href="mailto:djamilnazim9@gmail.com"><div class="ci" style="background:linear-gradient(145deg,#0d9488,#065f46 55%,#032e24)"><i class="fa-solid fa-envelope"></i></div><div><b data-t="cEmail">البريد الإلكتروني</b><small>djamilnazim9@gmail.com</small></div></a>
-      <a class="contact-item" href="tel:0661437357" onclick="event.preventDefault();dialPhone('0661437357');return false;"><div class="ci" style="background:linear-gradient(145deg,#e6c978,#c9a24b 50%,#8a6a22)"><i class="fa-solid fa-phone"></i></div><div><b data-t="cPhone">الهاتف</b><small dir="ltr">0661.43.73.57</small></div></a>
+      <a class="contact-item" href="mailto:algerianyouthhostels@gmail.com"><div class="ci" style="background:linear-gradient(145deg,#0d9488,#065f46 55%,#032e24)"><i class="fa-solid fa-envelope"></i></div><div><b data-t="cEmail">البريد الإلكتروني</b><small>algerianyouthhostels@gmail.com</small></div></a>
+      <a class="contact-item" href="https://www.facebook.com/share/1A9sASCCai/" target="_blank" rel="noopener"><div class="ci" style="background:linear-gradient(145deg,#60a5fa,#2563eb 50%,#1e3a8a)"><i class="fa-brands fa-facebook-f"></i></div><div><b data-t="cPhone">فيسبوك</b><small>صفحة بيوت الشباب الوطنية</small></div></a>
       <div class="contact-item"><div class="ci" style="background:linear-gradient(145deg,#34d399,#059669 55%,#064e3b)"><i class="fa-solid fa-location-dot"></i></div><div><b data-t="cAddr">العنوان</b><small data-t="cAddrV">الجزائر العاصمة</small></div></div>
     </div>
-    <div class="content-card" style="margin-top:18px"><h3 data-t="cHours">ساعات العمل</h3><p data-t="cHoursV">من الأحد إلى الخميس: 08:00 – 16:30<br>الجمعة والسبت: مغلق</p></div>
+    <div class="content-card" style="margin-top:18px"><h3 data-t="cHours">ساعات العمل</h3><p data-t="cHoursV">7 / 7 أيام<br>24 / 24 ساعة</p></div>
   </div>
 </div>
 <div class="sub" id="pPrivacy">
@@ -1810,17 +2076,17 @@ body.has-offline .app{padding-top:34px}
           <button type="button" class="theme-opt" data-theme-opt="light" onclick="setAppTheme('light')">
             <div class="swatch light"></div>
             <i class="fa-solid fa-sun"></i>
-            نهاري
+            <span class="theme-opt-label" data-t="themeLight">نهاري</span>
           </button>
           <button type="button" class="theme-opt" data-theme-opt="dark" onclick="setAppTheme('dark')">
             <div class="swatch dark"></div>
             <i class="fa-solid fa-moon"></i>
-            ليلي
+            <span class="theme-opt-label" data-t="themeDark">ليلي</span>
           </button>
           <button type="button" class="theme-opt" data-theme-opt="zellige" onclick="setAppTheme('zellige')">
             <div class="swatch zellige"></div>
             <i class="fa-solid fa-border-all"></i>
-            زليج جزائري
+            <span class="theme-opt-label" data-t="themeZellige">زليج جزائري</span>
           </button>
         </div>
       </div>
@@ -1835,6 +2101,43 @@ body.has-offline .app{padding-top:34px}
 
 
 <!-- البطاقة الذكية -->
+
+<div class="sub" id="pActivities">
+  <div class="sub-head"><div class="sub-title"><span class="head-icon-box" id="ico_pActivities"><img src="https://lh3.googleusercontent.com/d/1_tiMSwr7fbPHEBEXjAQOV_pwCfwFID5D" alt="" loading="lazy"/></span><span>نشاطات وتبادلات شبابية</span></div><div class="ib" onclick="closeSubs()"><i class="fa-solid fa-xmark"></i></div></div>
+  <div class="sub-body">
+    <div class="act-banner">
+      <b>نشاطات وتبادلات شبابية</b>
+      <span>أحدث نشاطات جمعيات بيوت الشباب عبر الوطن.</span>
+    </div>
+    <div class="act-grid" id="activitiesGrid"></div>
+  </div>
+</div>
+<div class="sub" id="pSuggestions">
+  <div class="sub-head"><div class="sub-title"><span class="head-icon-box" id="ico_pSuggestions"><img src="https://lh3.googleusercontent.com/d/1pQldFgUJ-lyXE4alOG37KorJTVieCVkr" alt="" loading="lazy"/></span><span>سجل الاقتراحات</span></div><div class="ib" onclick="closeSubs()"><i class="fa-solid fa-xmark"></i></div></div>
+  <div class="sub-body">
+    <form class="card" id="suggestionsForm" onsubmit="submitSuggestions(event)">
+      <div class="fg"><label>الاسم</label><input id="sugFirst" required placeholder="الاسم"></div>
+      <div class="fg"><label>اللقب</label><input id="sugLast" required placeholder="اللقب"></div>
+      <div class="fg"><label>الولاية</label><select id="sugWilaya" required></select></div>
+      <div class="fg"><label>المهنة</label><input id="sugJob" required placeholder="المهنة أو الصفة"></div>
+      <div class="fg" style="text-align:center">
+        <label style="display:block;margin-bottom:6px">تقييم المنصة</label>
+        <div class="sug-stars" id="sugStars" data-value="5">
+          <i class="fa-solid fa-star" data-val="1"></i>
+          <i class="fa-solid fa-star" data-val="2"></i>
+          <i class="fa-solid fa-star" data-val="3"></i>
+          <i class="fa-solid fa-star" data-val="4"></i>
+          <i class="fa-solid fa-star" data-val="5"></i>
+        </div>
+        <small id="sugStarsLabel" style="color:var(--muted);font-weight:700">5 / 5</small>
+      </div>
+      <div class="fg"><label>اقتراحك</label><textarea id="sugText" required rows="5" placeholder="اكتب اقتراحك أو ملاحظاتك لتحسين المنصة أو خدمات بيوت الشباب..." style="width:100%;padding:12px 14px;border-radius:14px;border:1.5px solid var(--gs);background:var(--bg);color:var(--text);font-size:.9rem;font-weight:600;resize:vertical;min-height:120px;font-family:inherit"></textarea></div>
+      <button class="btn" type="submit" id="sugSubmitBtn"><i class="fa-solid fa-paper-plane"></i> إرسال الاقتراح</button>
+      <div class="note">يُرسل اقتراحك إلى إدارة المنصة عبر البريد الرسمي.</div>
+    </form>
+  </div>
+</div>
+
 <div class="sub" id="pSmartCard">
   <div class="sub-head">
     <div class="sub-title">
@@ -2382,8 +2685,8 @@ const HOST={
     H('بيت الشباب تجاديت أعمر - تيقزيرت','Tadjadit Amar - Tigzirt','—',50,10,''),
   ],
   16:[
-    H('بيت الشباب رويبة','Rouiba','05.50.60.33.85 / 044.04.23.08',60,12,'algiers1@gmail.com'),
-    H('بيت الشباب خليل يوسفي - عين طاية','Khalil Youcefi - Ain Taya','—',50,10,''),
+    H('بيت الشباب طويلب أحمد - الرويبة','Toualeb Ahmed - Rouiba','044.40.23.08',60,12,'aub-rouiba@odej-alger.org'),
+    H('بيت الشباب خليل يوسفي - عين طاية','Khalil Youcefi - Ain Taya','028.98.86.42',50,10,'messaoudin@hotmail.com'),
   ],
   17:[
     H('بيت الشباب عين وسارة','Ain Oussera','027.94.51.96',50,10,'djelfa1@gmail.com'),
@@ -2603,8 +2906,8 @@ const HOST={
 
 const T={
   ar:{
-    brand:'منصة بيوت الشباب الوطنية',ministry:'وزارة الشباب',bannerT:'اكتشف بيوت الشباب<br>عبر 58 ولاية',bannerD:'إقامة مريحة وبسعر رمزي في كل مكان',bannerB:'تصفح الخريطة',secS:'خدماتنا',secH:'بيوت الشباب النموذجية',secN:'الجزائر بالأرقام',stW:'ولاية',stH:'بيت مسجّل',stS:'خدمة',n0:'الرئيسية',n1:'التسجيل',n2:'المفضلة',n3:'المساعد',svc:['التقييم','أحجز الآن','الطقس','صلاتي','معالم سياحية','أرقام تهمك','خدمات أخرى','البطاقة الذكية<br><small style="font-size:.62rem;opacity:.85">(فكرة مقترحة)</small>'],rateT:'تقييم المؤسسة',rateClean:'النظافة',rateRec:'الاستقبال',rateLoc:'الموقع',ratePrice:'السعر',rateSend:'إرسال التقييم',rateSuccess:'شكراً لك! تم إرسال تقييمك بنجاح وتحديث قائمة البيوت النموذجية.',profileT:'تسجيل الدخول',mail:'البريد الإلكتروني',pfPass:'كلمة المرور',pfName:'الاسم واللقب',pfSubmit:'تسجيل الدخول',pfSuccess:'تمت العملية بنجاح!',favT:'بيوت الشباب المفضلة',favEmpty:'لا توجد بيوت شباب مفضلة مضافة حالياً.',menuAbout:'حول التطبيق',menuRules:'القانون الداخلي',menuPrivacy:'سياسة الخصوصية',menuContact:'تواصل معنا',menuSettings:'الإعدادات',menuShare:'شارك التطبيق',asTitle:'المساعد الذكي',asSub:'اسألني عن أي ولاية، بيت شباب، مدير، أسعار أو أرقام',welcome:'أهلاً بك! أنا المساعد الذكي، يمكنك كتابة اسم أي ولاية مثل (قسنطينة، وهران، تيميمون) أو اسم بيت شباب وسأعرض لك كامل معلوماته مباشرة.',ph:'اكتب استفسارك هنا (مثلاً: قسنطينة)...',mapT:'خريطة الولايات الـ 58',mapSel:'🔍 ابحث عن ولاية لتحديد موقعها...',details:'التفاصيل',hostsIn:'بيوت الشباب في الولاية',noH:'لا توجد بيوت مسجّلة بعد',noHD:'يمكنك البحث عن بيوت الشباب في هذه الولاية على خرائط Google.',onMap:'استعراض على الخريطة',wOf:'ولاية ',hw:'بيت مسجّل',beds:'سرير',rooms:'غرف',price:'دج / ليلة',wil:'الولاية',mgr:'مدير المؤسسة',tel:'الهاتف',book:'احجز في هذه المؤسسة',call:'اتصل مباشرة',loc:'الموقع على الخريطة',bookT:'استمارة الحجز',bookNotice:'(الاستمارة تجريبية فقط لم تدخل الخدمة بعد)',calcTitle:'تفاصيل تكلفة المبيت:',calcTotal:'المبلغ الإجمالي المتوقع:',fW:'الولاية',fH:'بيت الشباب',fN:'الاسم واللقب',fP:'رقم الهاتف',fA:'الوصول',fD:'المغادرة',fBedsTotal:'عدد الأسرة',fBedsAvail:'المتاحة',fBedsRes:'المحجوزة',fC:'عدد الأفراد',fR:'نوع الغرفة',rm:['غرفة فردية','غرفة جماعية','جناح عائلي'],send:'أرسل الطلب',sending:'جارٍ الإرسال...',bookSuccess:'تم إرسال طلب الحجز بنجاح! سنتواصل معك قريباً لتأكيد الحجز.',bookFail:'تعذر إرسال الطلب، يرجى المحاولة مرة أخرى أو الاتصال مباشرة.',bookNote:'يتم إرسال طلب الحجز مباشرة إلى إدارة المؤسسة للمراجعة والتأكيد.',badDate:'تاريخ المغادرة يجب أن يكون بعد تاريخ الوصول.',noTel:'لا يوجد رقم هاتف مؤكد لهذه المؤسسة بعد. تم نسخ الطلب لترسله إليها مباشرة.',prT:'مواقيت الصلاة - ',prSel:'اختر الولاية لمتابعة مواقيت الصلاة:',next:'الصلاة القادمة',prNote:'المصدر: Aladhan - طريقة وزارة الشؤون الدينية الجزائرية',pn:{Fajr:'الفجر',Sunrise:'الشروق',Dhuhr:'الظهر',Asr:'العصر',Maghrib:'المغرب',Isha:'العشاء'},wT:'الطقس عبر التراب الوطني',wSel:'اختر الولاية لمتابعة الطقس:',feels:'الإحساس',hum:'الرطوبة',wind:'الرياح',wNote:'المصدر: Open-Meteo',now:'الآن',today:'اليوم',wc:['صافٍ','غائم جزئياً','غائم','ضباب','رذاذ','مطر','ثلج','زخات مطر','عاصفة رعدية'],digT:'خدمات أخرى',tourT:'معالم سياحية',tourMain:'السياحة في الجزائر',tourSub:'دليل المعالم الوطنية',tMap:'عرض على الخريطة',mapBtn:'الخريطة',hDet:'تفاصيل',officialWeb:'الموقع الرسمي',openExt:'فتح خارجياً',printBtn:'طباعة الوصل',closeBtn:'إغلاق',okBtn:'حسناً',
-    aboutTitle:'عن المنصة',aboutDesc:'منصة «بيوت الشباب الوطنية» يعرّف الزائر ببيوت الشباب عبر مختلف ولايات الجزائر الـ 58 وأسعار المبيت فيها، ويسهّل الاطلاع على مواقعها وصورها وحجز الإقامة وتقييم الخدمات، مع دليل شامل للمعالم السياحية والتاريخية في الجزائر.',aboutFeat:'مميزات التطبيق',feat1t:'بيوت الشباب عبر 58 ولاية',feat1d:'معلومات، صور، وأسعار المبيت الرمزية لكل ليلة.',feat2t:'الموقع على الخريطة',feat2d:'عرض مباشر وتحديد المواقع في تطبيق خرائط Google.',feat3t:'استمارة الحجز',feat3d:'اختيار بيت الشباب وتواريخ الإقامة وإرسال الطلب بسهولة.',feat4t:'تقييم الخدمات',feat4d:'رأي الزائر يساعد على تحسين الاستقبال والإقامة.',feat5t:'السياحة في الجزائر',feat5d:'أبرز المعالم الأثرية، الطبيعية، الصحراوية والتاريخية.',feat6t:'المساعد الذكي',feat6d:'إجابات سريعة وتفاعلية عن البيوت، الأسعار، والمعالم.',feat7t:'المفضلة والوضع الليلي',feat7d:'احفظ ما يعجبك وتصفح براحة تامة في أي وقت.',creatorBy:'تصميم وإعداد',creatorRole:'إطار إداري تابع لوزارة الشباب',appInfo:'معلومات التطبيق',infoVer:'الإصدار',infoOrg:'الجهة',infoScope:'النطاق',infoScopeV:'كل ولايات الجزائر (58)',infoYear:'السنة',copyright:'جميع الحقوق محفوظة © 2026 · رياح جمال الدين',rulesTitle:'القانون الداخلي لبيوت الشباب',rulesIntro:'يهدف هذا النظام إلى ضمان إقامة مريحة وآمنة لجميع النزلاء، والحفاظ على جودة الخدمات والمرافق في بيوت الشباب الوطنية عبر التراب الوطني.',r1:'الالتزام بمواعيد الدخول والخروج المحددة من إدارة البيت، مع إشعار مسبق في حالة التأخير.',r2:'المحافظة على نظافة الغرف والمرافق المشتركة، وعدم إتلاف الممتلكات أو الأثاث.',r3:'احترام خصوصية النزلاء الآخرين وتجنب الضوضاء بعد الساعة 22:00.',r4:'يُمنع التدخين داخل الغرف والمساحات المغلقة، ويُسمح به فقط في الأماكن المخصصة.',r5:'يُحظر إدخال المواد المحظورة أو الأسلحة أو أي مواد تشكل خطراً على السلامة.',r6:'تسجيل بيانات النزيل كاملة عند الوصول وتقديم بطاقة الهوية أو جواز السفر.',r7:'احترام تعليمات الموظفين والمديرين والتعاون معهم لضمان سير الإقامة بسلاسة.',r8:'في حالة مخالفة هذه القواعد، تحتفظ الإدارة بحق إنهاء الإقامة دون استرداد الرسوم.',rulesNote:'هذا النظام صادر وفقاً لتوجيهات وزارة الشباب ويُطبَّق في جميع بيوت الشباب المسجّلة.',contactTitle:'نحن هنا لمساعدتك',contactIntro:'لأي استفسار حول بيوت الشباب، الحجز، أو اقتراحاتكم لتحسين الخدمة، يمكنكم التواصل معنا عبر القنوات التالية:',cEmail:'البريد الإلكتروني',cPhone:'الهاتف',cWeb:'الموقع الرسمي',cAddr:'العنوان',cAddrV:'الجزائر العاصمة',cHours:'ساعات العمل',cHoursV:'من الأحد إلى الخميس: 08:00 – 16:30<br>الجمعة والسبت: مغلق',privTitle:'سياسة الخصوصية',privIntro:'نحترم خصوصيتك ونلتزم بحماية بياناتك الشخصية. توضح هذه السياسة كيف نجمع المعلومات ونستخدمها ونحميها داخل تطبيق بيوت الشباب الوطنية.',p1:'نجمع فقط البيانات الضرورية لتقديم الخدمة: الاسم، البريد الإلكتروني، رقم الهاتف، وتواريخ الحجز.',p2:'لا نبيع أو نشارك بياناتك مع أطراف ثالثة لأغراض تسويقية دون موافقتك الصريحة.',p3:'تُستخدم بيانات الحجز فقط للتواصل مع إدارة بيت الشباب المعني وإتمام طلبك.',p4:'يتم تخزين تفضيلاتك (المفضلة، اللغة، الوضع الليلي) محلياً على جهازك عبر المتصفح.',p5:'نستخدم بروتوكولات آمنة لحماية أي بيانات تُرسل عبر النماذج داخل التطبيق.',p6:'يمكنك طلب حذف بياناتك في أي وقت عبر التواصل معنا على البريد الرسمي.',p7:'قد نحدّث هذه السياسة من وقت لآخر، وسيتم إشعاركم بأي تغييرات جوهرية داخل التطبيق.',privNote:'باستخدامك لهذا التطبيق، فإنك توافق على بنود سياسة الخصوصية هذه.',setTheme:'الوضع الليلي / النهاري',setThemeLight:'الوضع الحالي: نهاري',setThemeDark:'الوضع الحالي: ليلي',setLang:'اللغة',setLangDesc:'اختر لغة واجهة التطبيق',setNote:'يتم حفظ تفضيلاتك تلقائياً على هذا الجهاز.',
+    brand:'منصة بيوت الشباب الوطنية',ministry:'صفحة بيوت الشباب الوطنية',bannerT:'اكتشف بيوت الشباب<br>عبر 58 ولاية',bannerD:'إقامة مريحة وبسعر رمزي في كل مكان',bannerB:'تصفح الخريطة',secS:'خدماتنا',secH:'بيوت الشباب النموذجية',secN:'الجزائر بالأرقام',stW:'ولاية',stH:'بيت مسجّل',stS:'خدمة',n0:'الرئيسية',n1:'التسجيل',n2:'المفضلة',n3:'المساعد',svc:['أحجز الآن','التقييم','نشاطات شبابية','سجل الاقتراحات','معالم سياحية','أرقام تهمك','الطقس','صلاتي'],rateT:'تقييم المؤسسة',rateClean:'النظافة',rateRec:'الاستقبال',rateLoc:'الموقع',ratePrice:'السعر',rateSend:'إرسال التقييم',rateSuccess:'شكراً لك! تم إرسال تقييمك بنجاح وتحديث قائمة البيوت النموذجية.',profileT:'تسجيل الدخول',mail:'البريد الإلكتروني',pfPass:'كلمة المرور',pfName:'الاسم واللقب',pfSubmit:'تسجيل الدخول',pfSuccess:'تمت العملية بنجاح!',favT:'بيوت الشباب المفضلة',favEmpty:'لا توجد بيوت شباب مفضلة مضافة حالياً.',menuAbout:'حول التطبيق',menuRules:'القانون الداخلي',menuPrivacy:'سياسة الخصوصية',menuContact:'تواصل معنا',menuSettings:'الإعدادات',menuShare:'شارك التطبيق',asTitle:'المساعد الذكي',asSub:'اسألني عن أي ولاية، بيت شباب، مدير، أسعار أو أرقام',welcome:'أهلاً بك! أنا المساعد الذكي، يمكنك كتابة اسم أي ولاية مثل (قسنطينة، وهران، تيميمون) أو اسم بيت شباب وسأعرض لك كامل معلوماته مباشرة.',ph:'اكتب استفسارك هنا (مثلاً: قسنطينة)...',mapT:'خريطة الولايات الـ 58',mapSel:'🔍 ابحث عن ولاية لتحديد موقعها...',details:'التفاصيل',hostsIn:'بيوت الشباب في الولاية',noH:'لا توجد بيوت مسجّلة بعد',noHD:'يمكنك البحث عن بيوت الشباب في هذه الولاية على خرائط Google.',onMap:'استعراض على الخريطة',wOf:'ولاية ',hw:'بيت مسجّل',beds:'سرير',rooms:'غرف',price:'دج / ليلة',wil:'الولاية',mgr:'مدير المؤسسة',tel:'الهاتف',book:'احجز في هذه المؤسسة',call:'اتصل مباشرة',loc:'الموقع على الخريطة',bookT:'استمارة الحجز',bookNotice:'(الاستمارة تجريبية فقط لم تدخل الخدمة بعد)',calcTitle:'تفاصيل تكلفة المبيت:',calcTotal:'المبلغ الإجمالي المتوقع:',fW:'الولاية',fH:'بيت الشباب',fN:'الاسم واللقب',fP:'رقم الهاتف',fA:'الوصول',fD:'المغادرة',fBedsTotal:'عدد الأسرة',fBedsAvail:'المتاحة',fBedsRes:'المحجوزة',fC:'عدد الأفراد',fR:'نوع الغرفة',rm:['غرفة فردية','غرفة جماعية','جناح عائلي'],send:'أرسل الطلب',sending:'جارٍ الإرسال...',bookSuccess:'تم إرسال طلب الحجز بنجاح! سنتواصل معك قريباً لتأكيد الحجز.',bookFail:'تعذر إرسال الطلب، يرجى المحاولة مرة أخرى أو الاتصال مباشرة.',bookNote:'يتم إرسال طلب الحجز مباشرة إلى إدارة المؤسسة للمراجعة والتأكيد.',badDate:'تاريخ المغادرة يجب أن يكون بعد تاريخ الوصول.',noTel:'لا يوجد رقم هاتف مؤكد لهذه المؤسسة بعد. تم نسخ الطلب لترسله إليها مباشرة.',prT:'مواقيت الصلاة - ',prSel:'اختر الولاية لمتابعة مواقيت الصلاة:',next:'الصلاة القادمة',prNote:'المصدر: Aladhan - طريقة وزارة الشؤون الدينية الجزائرية',pn:{Fajr:'الفجر',Sunrise:'الشروق',Dhuhr:'الظهر',Asr:'العصر',Maghrib:'المغرب',Isha:'العشاء'},wT:'الطقس عبر التراب الوطني',wSel:'اختر الولاية لمتابعة الطقس:',feels:'الإحساس',hum:'الرطوبة',wind:'الرياح',wNote:'المصدر: Open-Meteo',now:'الآن',today:'اليوم',wc:['صافٍ','غائم جزئياً','غائم','ضباب','رذاذ','مطر','ثلج','زخات مطر','عاصفة رعدية'],digT:'خدمات أخرى',tourT:'معالم سياحية',tourMain:'السياحة في الجزائر',tourSub:'دليل المعالم الوطنية',tMap:'عرض على الخريطة',mapBtn:'الخريطة',hDet:'تفاصيل',officialWeb:'الموقع الرسمي',openExt:'فتح خارجياً',printBtn:'طباعة الوصل',closeBtn:'إغلاق',okBtn:'حسناً',
+    aboutTitle:'عن المنصة',aboutDesc:'منصة «بيوت الشباب الوطنية» يعرّف الزائر ببيوت الشباب عبر مختلف ولايات الجزائر الـ 58 وأسعار المبيت فيها، ويسهّل الاطلاع على مواقعها وصورها وحجز الإقامة وتقييم الخدمات، مع دليل شامل للمعالم السياحية والتاريخية في الجزائر.',aboutFeat:'مميزات التطبيق',feat1t:'بيوت الشباب عبر 58 ولاية',feat1d:'معلومات، صور، وأسعار المبيت الرمزية لكل ليلة.',feat2t:'الموقع على الخريطة',feat2d:'عرض مباشر وتحديد المواقع في تطبيق خرائط Google.',feat3t:'استمارة الحجز',feat3d:'اختيار بيت الشباب وتواريخ الإقامة وإرسال الطلب بسهولة.',feat4t:'تقييم الخدمات',feat4d:'رأي الزائر يساعد على تحسين الاستقبال والإقامة.',feat5t:'السياحة في الجزائر',feat5d:'أبرز المعالم الأثرية، الطبيعية، الصحراوية والتاريخية.',feat6t:'المساعد الذكي',feat6d:'إجابات سريعة وتفاعلية عن البيوت، الأسعار، والمعالم.',feat7t:'المفضلة والوضع الليلي',feat7d:'احفظ ما يعجبك وتصفح براحة تامة في أي وقت.',creatorBy:'تصميم وإعداد',creatorRole:'إطار إداري تابع لوزارة الشباب',appInfo:'معلومات التطبيق',infoVer:'الإصدار',infoOrg:'الجهة',infoScope:'النطاق',infoScopeV:'كل ولايات الجزائر (58)',infoYear:'السنة',copyright:'جميع الحقوق محفوظة © 2026 · R.Djamel Eddine',rulesTitle:'القانون الداخلي لبيوت الشباب',rulesIntro:'يهدف هذا النظام إلى ضمان إقامة مريحة وآمنة لجميع النزلاء، والحفاظ على جودة الخدمات والمرافق في بيوت الشباب الوطنية عبر التراب الوطني.',r1:'الالتزام بمواعيد الدخول والخروج المحددة من إدارة البيت، مع إشعار مسبق في حالة التأخير.',r2:'المحافظة على نظافة الغرف والمرافق المشتركة، وعدم إتلاف الممتلكات أو الأثاث.',r3:'احترام خصوصية النزلاء الآخرين وتجنب الضوضاء بعد الساعة 22:00.',r4:'يُمنع التدخين داخل الغرف والمساحات المغلقة، ويُسمح به فقط في الأماكن المخصصة.',r5:'يُحظر إدخال المواد المحظورة أو الأسلحة أو أي مواد تشكل خطراً على السلامة.',r6:'تسجيل بيانات النزيل كاملة عند الوصول وتقديم بطاقة الهوية أو جواز السفر.',r7:'احترام تعليمات الموظفين والمديرين والتعاون معهم لضمان سير الإقامة بسلاسة.',r8:'في حالة مخالفة هذه القواعد، تحتفظ الإدارة بحق إنهاء الإقامة دون استرداد الرسوم.',rulesNote:'هذا النظام صادر وفقاً لتوجيهات وزارة الشباب ويُطبَّق في جميع بيوت الشباب المسجّلة.',contactTitle:'نحن هنا لمساعدتك',contactIntro:'لأي استفسار حول بيوت الشباب أو اقتراحاتكم لتحسين الخدمة، يمكنكم التواصل معنا عبر القنوات التالية:',cEmail:'البريد الإلكتروني',cPhone:'فيسبوك',cWeb:'الموقع الرسمي',cAddr:'العنوان',cAddrV:'الجزائر العاصمة',cHours:'ساعات العمل',cHoursV:'7 / 7 أيام<br>24 / 24 ساعة',privTitle:'سياسة الخصوصية',privIntro:'نحترم خصوصيتك ونلتزم بحماية بياناتك الشخصية. توضح هذه السياسة كيف نجمع المعلومات ونستخدمها ونحميها داخل تطبيق بيوت الشباب الوطنية.',p1:'نجمع فقط البيانات الضرورية لتقديم الخدمة: الاسم، البريد الإلكتروني، رقم الهاتف، وتواريخ الحجز.',p2:'لا نبيع أو نشارك بياناتك مع أطراف ثالثة لأغراض تسويقية دون موافقتك الصريحة.',p3:'تُستخدم بيانات الحجز فقط للتواصل مع إدارة بيت الشباب المعني وإتمام طلبك.',p4:'يتم تخزين تفضيلاتك (المفضلة، اللغة، الوضع الليلي) محلياً على جهازك عبر المتصفح.',p5:'نستخدم بروتوكولات آمنة لحماية أي بيانات تُرسل عبر النماذج داخل التطبيق.',p6:'يمكنك طلب حذف بياناتك في أي وقت عبر التواصل معنا على البريد الرسمي.',p7:'قد نحدّث هذه السياسة من وقت لآخر، وسيتم إشعاركم بأي تغييرات جوهرية داخل التطبيق.',privNote:'باستخدامك لهذا التطبيق، فإنك توافق على بنود سياسة الخصوصية هذه.',setTheme:'سمة التطبيق',themeLight:'نهاري',themeDark:'ليلي',themeZellige:'زليج جزائري',themeOriginal:'الثيم الأصلي',setThemeLight:'الوضع الحالي: نهاري',setThemeDark:'الوضع الحالي: ليلي',setLang:'اللغة',setLangDesc:'اختر لغة واجهة التطبيق',setNote:'يتم حفظ تفضيلاتك تلقائياً على هذا الجهاز.',
     ds:['متعامل الهاتف النقال','شركة الطيران الوطنية','الخدمات البريدية والمالية','إنترنت وهاتف ثابت'],nums:['الأمن الوطني','الدرك الوطني','الحماية المدنية','استعجالات'],
     smartT:'البطاقة الذكية',
     smartIntro:'بطاقة الاشتراك الوطنية لبيوت الشباب',
@@ -2664,8 +2967,8 @@ const T={
     receiptSuccessNote:'سيتم التحقق من الوصل وتفعيل بطاقتك الذكية قريباً.'
   },
   en:{
-    brand:'National Youth Hostels Platform',ministry:'Ministry of Youth',bannerT:'Discover Youth Hostels<br>Across 58 Wilayas',bannerD:'Comfortable stays at a symbolic price everywhere',bannerB:'Browse Map',secS:'Our Services',secH:'Top Model Hostels',secN:'Algeria in Numbers',stW:'Wilayas',stH:'Hostels',stS:'Service',n0:'Home',n1:'Sign In',n2:'Favorites',n3:'Assistant',galleryT:'Photo gallery',galleryOf:'of',offlineOn:'Offline mode — some services unavailable',offlineCached:'Showing last saved data',offlineNeed:'Requires internet connection',offlineSaved:'Saved for offline viewing',svc:['Rating','Book Now','Weather','Prayer Times','Tourist Attractions','Useful Numbers','Other Services','Smart Card<br><small style="font-size:.62rem;opacity:.85">(Proposed idea)</small>'],rateT:'Hostel Rating',rateClean:'Cleanliness',rateRec:'Reception',rateLoc:'Location',ratePrice:'Price',rateSend:'Submit Rating',rateSuccess:'Thank you! Your rating has been submitted and top model hostels updated.',profileT:'Sign In',mail:'Email',pfPass:'Password',pfName:'Full Name',pfSubmit:'Sign In',pfSuccess:'Success!',favT:'Favorite Hostels',favEmpty:'No favorite hostels added yet.',menuAbout:'About App',menuRules:'Internal Regulations',menuPrivacy:'Privacy Policy',menuContact:'Contact Us',menuSettings:'Settings',menuShare:'Share App',asTitle:'Smart Assistant',asSub:'Ask about any wilaya, hostel, manager, prices or numbers',welcome:'Welcome! I am the Smart Assistant. Ask about any wilaya (e.g. Constantine, Oran) or hostel and I will provide full details immediately.',ph:'Type your query here (e.g. Constantine)...',mapT:'Map of the 58 Wilayas',mapSel:'🔍 Search for a wilaya...',details:'Details',hostsIn:'Youth Hostels in this Wilaya',noH:'No registered hostels yet',noHD:'You can search for youth hostels in this wilaya on Google Maps.',onMap:'View on Map',wOf:'Wilaya of ',hw:'hostels',beds:'Beds',rooms:'Rooms',price:'DZD / night',wil:'Wilaya',mgr:'Manager',tel:'Phone',book:'Book at this hostel',call:'Call now',loc:'Location on Map',bookT:'Booking Form',bookNotice:'(This form is experimental only and not yet in service)',calcTitle:'Stay Cost Details:',calcTotal:'Estimated Total Amount:',fW:'Wilaya',fH:'Youth Hostel',fN:'Full Name',fP:'Phone Number',fA:'Check-in',fD:'Check-out',fBedsTotal:'Total beds',fBedsAvail:'Available',fBedsRes:'Reserved',fC:'Guests',fR:'Room Type',rm:['Single Room','Dormitory','Family Suite'],send:'Send Request',sending:'Sending...',bookSuccess:'Booking request sent successfully! We will contact you soon.',bookFail:'Failed to send request, please try again or call directly.',bookNote:'Your booking request is sent directly to hostel management for confirmation.',badDate:'Check-out must be after check-in.',noTel:'No confirmed phone number for this hostel yet. The request was copied so you can send it directly.',prT:'Prayer Times - ',prSel:'Select a wilaya for prayer times:',next:'Next Prayer',prNote:'Source: Aladhan - Algerian Ministry of Religious Affairs method',pn:{Fajr:'Fajr',Sunrise:'Sunrise',Dhuhr:'Dhuhr',Asr:'Asr',Maghrib:'Maghrib',Isha:'Isha'},wT:'Weather Across Algeria',wSel:'Select a wilaya:',feels:'Feels like',hum:'Humidity',wind:'Wind',wNote:'Source: Open-Meteo',now:'Now',today:'Today',wc:['Clear','Partly Cloudy','Cloudy','Fog','Drizzle','Rain','Snow','Showers','Thunderstorm'],digT:'Other Services',tourT:'Tourist Attractions',tourMain:'Tourism in Algeria',tourSub:'National Landmarks Guide',tMap:'View on Map',mapBtn:'Map',hDet:'Details',officialWeb:'Official Website',openExt:'Open Externally',printBtn:'Print Voucher',closeBtn:'Close',okBtn:'OK',
-    aboutTitle:'About the Platform',aboutDesc:'The «National Youth Hostels» platform introduces visitors to youth hostels across Algeria\'s 58 wilayas, their overnight rates, locations, photos, booking and service ratings, plus a comprehensive guide to Algeria\'s tourist and historical landmarks.',aboutFeat:'App Features',feat1t:'Hostels across 58 Wilayas',feat1d:'Info, photos, and symbolic overnight rates.',feat2t:'Map Location',feat2d:'Direct view and location in Google Maps.',feat3t:'Booking Form',feat3d:'Choose hostel, dates and send your request easily.',feat4t:'Service Rating',feat4d:'Your feedback helps improve reception and stays.',feat5t:'Tourism in Algeria',feat5d:'Top archaeological, natural, desert and historical sites.',feat6t:'Smart Assistant',feat6d:'Quick interactive answers about hostels, prices and landmarks.',feat7t:'Favorites & Dark Mode',feat7d:'Save what you like and browse comfortably anytime.',creatorBy:'Design & Development',creatorRole:'Administrative frame under the Ministry of Youth',appInfo:'App Information',infoVer:'Version',infoOrg:'Organization',infoScope:'Scope',infoScopeV:'All Algerian Wilayas (58)',infoYear:'Year',copyright:'All rights reserved © 2026 · Riah Djamel Eddine',rulesTitle:'Internal Regulations for Youth Hostels',rulesIntro:'This system aims to ensure a comfortable and safe stay for all guests, and to maintain the quality of services and facilities in national youth hostels across the country.',r1:'Comply with the check-in and check-out times set by the hostel management, with prior notice in case of delay.',r2:'Maintain cleanliness of rooms and shared facilities, and do not damage property or furniture.',r3:'Respect the privacy of other guests and avoid noise after 22:00.',r4:'Smoking is prohibited inside rooms and enclosed areas; allowed only in designated areas.',r5:'It is forbidden to bring prohibited substances, weapons or any materials that pose a safety risk.',r6:'Register full guest data upon arrival and present an ID card or passport.',r7:'Respect staff and managers\' instructions and cooperate with them to ensure a smooth stay.',r8:'In case of violation of these rules, management reserves the right to end the stay without refund.',rulesNote:'This system is issued in accordance with the directives of the Ministry of Youth and applies to all registered youth hostels.',contactTitle:'We are here to help',contactIntro:'For any inquiry about youth hostels, booking, or suggestions to improve the service, you can contact us through the following channels:',cEmail:'Email',cPhone:'Phone',cWeb:'Official Website',cAddr:'Address',cAddrV:'Algiers',cHours:'Working Hours',cHoursV:'Sunday to Thursday: 08:00 – 16:30<br>Friday and Saturday: Closed',privTitle:'Privacy Policy',privIntro:'We respect your privacy and are committed to protecting your personal data. This policy explains how we collect, use and protect information within the National Youth Hostels app.',p1:'We collect only the data necessary to provide the service: name, email, phone number, and booking dates.',p2:'We do not sell or share your data with third parties for marketing purposes without your explicit consent.',p3:'Booking data is used only to communicate with the relevant hostel management and complete your request.',p4:'Your preferences (favorites, language, dark mode) are stored locally on your device via the browser.',p5:'We use secure protocols to protect any data sent through forms within the app.',p6:'You can request deletion of your data at any time by contacting us on the official email.',p7:'We may update this policy from time to time, and you will be notified of any material changes within the app.',privNote:'By using this app, you agree to the terms of this privacy policy.',setTheme:'Dark / Light Mode',setThemeLight:'Current mode: Light',setThemeDark:'Current mode: Dark',setLang:'Language',setLangDesc:'Choose the app interface language',setNote:'Your preferences are automatically saved on this device.',
+    brand:'National Youth Hostels Platform',ministry:'National Youth Hostels Page',bannerT:'Discover Youth Hostels<br>Across 58 Wilayas',bannerD:'Comfortable stays at a symbolic price everywhere',bannerB:'Browse Map',secS:'Our Services',secH:'Top Model Hostels',secN:'Algeria in Numbers',stW:'Wilayas',stH:'Hostels',stS:'Service',n0:'Home',n1:'Sign In',n2:'Favorites',n3:'Assistant',galleryT:'Photo gallery',galleryOf:'of',offlineOn:'Offline mode — some services unavailable',offlineCached:'Showing last saved data',offlineNeed:'Requires internet connection',offlineSaved:'Saved for offline viewing',svc:['Book Now','Rate','Youth Activities','Suggestions','Landmarks','Useful Numbers','Weather','Prayer'],rateT:'Hostel Rating',rateClean:'Cleanliness',rateRec:'Reception',rateLoc:'Location',ratePrice:'Price',rateSend:'Submit Rating',rateSuccess:'Thank you! Your rating has been submitted and top model hostels updated.',profileT:'Sign In',mail:'Email',pfPass:'Password',pfName:'Full Name',pfSubmit:'Sign In',pfSuccess:'Success!',favT:'Favorite Hostels',favEmpty:'No favorite hostels added yet.',menuAbout:'About App',menuRules:'Internal Regulations',menuPrivacy:'Privacy Policy',menuContact:'Contact Us',menuSettings:'Settings',menuShare:'Share App',asTitle:'Smart Assistant',asSub:'Ask about any wilaya, hostel, manager, prices or numbers',welcome:'Welcome! I am the Smart Assistant. Ask about any wilaya (e.g. Constantine, Oran) or hostel and I will provide full details immediately.',ph:'Type your query here (e.g. Constantine)...',mapT:'Map of the 58 Wilayas',mapSel:'🔍 Search for a wilaya...',details:'Details',hostsIn:'Youth Hostels in this Wilaya',noH:'No registered hostels yet',noHD:'You can search for youth hostels in this wilaya on Google Maps.',onMap:'View on Map',wOf:'Wilaya of ',hw:'hostels',beds:'Beds',rooms:'Rooms',price:'DZD / night',wil:'Wilaya',mgr:'Manager',tel:'Phone',book:'Book at this hostel',call:'Call now',loc:'Location on Map',bookT:'Booking Form',bookNotice:'(This form is experimental only and not yet in service)',calcTitle:'Stay Cost Details:',calcTotal:'Estimated Total Amount:',fW:'Wilaya',fH:'Youth Hostel',fN:'Full Name',fP:'Phone Number',fA:'Check-in',fD:'Check-out',fBedsTotal:'Total beds',fBedsAvail:'Available',fBedsRes:'Reserved',fC:'Guests',fR:'Room Type',rm:['Single Room','Dormitory','Family Suite'],send:'Send Request',sending:'Sending...',bookSuccess:'Booking request sent successfully! We will contact you soon.',bookFail:'Failed to send request, please try again or call directly.',bookNote:'Your booking request is sent directly to hostel management for confirmation.',badDate:'Check-out must be after check-in.',noTel:'No confirmed phone number for this hostel yet. The request was copied so you can send it directly.',prT:'Prayer Times - ',prSel:'Select a wilaya for prayer times:',next:'Next Prayer',prNote:'Source: Aladhan - Algerian Ministry of Religious Affairs method',pn:{Fajr:'Fajr',Sunrise:'Sunrise',Dhuhr:'Dhuhr',Asr:'Asr',Maghrib:'Maghrib',Isha:'Isha'},wT:'Weather Across Algeria',wSel:'Select a wilaya:',feels:'Feels like',hum:'Humidity',wind:'Wind',wNote:'Source: Open-Meteo',now:'Now',today:'Today',wc:['Clear','Partly Cloudy','Cloudy','Fog','Drizzle','Rain','Snow','Showers','Thunderstorm'],digT:'Other Services',tourT:'Tourist Attractions',tourMain:'Tourism in Algeria',tourSub:'National Landmarks Guide',tMap:'View on Map',mapBtn:'Map',hDet:'Details',officialWeb:'Official Website',openExt:'Open Externally',printBtn:'Print Voucher',closeBtn:'Close',okBtn:'OK',
+    aboutTitle:'About the Platform',aboutDesc:'The «National Youth Hostels» platform introduces visitors to youth hostels across Algeria\'s 58 wilayas, their overnight rates, locations, photos, booking and service ratings, plus a comprehensive guide to Algeria\'s tourist and historical landmarks.',aboutFeat:'App Features',feat1t:'Hostels across 58 Wilayas',feat1d:'Info, photos, and symbolic overnight rates.',feat2t:'Map Location',feat2d:'Direct view and location in Google Maps.',feat3t:'Booking Form',feat3d:'Choose hostel, dates and send your request easily.',feat4t:'Service Rating',feat4d:'Your feedback helps improve reception and stays.',feat5t:'Tourism in Algeria',feat5d:'Top archaeological, natural, desert and historical sites.',feat6t:'Smart Assistant',feat6d:'Quick interactive answers about hostels, prices and landmarks.',feat7t:'Favorites & Dark Mode',feat7d:'Save what you like and browse comfortably anytime.',creatorBy:'Design & Development',creatorRole:'Administrative frame under the Ministry of Youth',appInfo:'App Information',infoVer:'Version',infoOrg:'Organization',infoScope:'Scope',infoScopeV:'All Algerian Wilayas (58)',infoYear:'Year',copyright:'All rights reserved © 2026 · R.Djamel Eddine',rulesTitle:'Internal Regulations for Youth Hostels',rulesIntro:'This system aims to ensure a comfortable and safe stay for all guests, and to maintain the quality of services and facilities in national youth hostels across the country.',r1:'Comply with the check-in and check-out times set by the hostel management, with prior notice in case of delay.',r2:'Maintain cleanliness of rooms and shared facilities, and do not damage property or furniture.',r3:'Respect the privacy of other guests and avoid noise after 22:00.',r4:'Smoking is prohibited inside rooms and enclosed areas; allowed only in designated areas.',r5:'It is forbidden to bring prohibited substances, weapons or any materials that pose a safety risk.',r6:'Register full guest data upon arrival and present an ID card or passport.',r7:'Respect staff and managers\' instructions and cooperate with them to ensure a smooth stay.',r8:'In case of violation of these rules, management reserves the right to end the stay without refund.',rulesNote:'This system is issued in accordance with the directives of the Ministry of Youth and applies to all registered youth hostels.',contactTitle:'We are here to help',contactIntro:'For any inquiry about youth hostels or suggestions to improve the service, you can contact us through the following channels:',cEmail:'Email',cPhone:'Facebook',cWeb:'Official Website',cAddr:'Address',cAddrV:'Algiers',cHours:'Working Hours',cHoursV:'7 / 7 days<br>24 / 24 hours',privTitle:'Privacy Policy',privIntro:'We respect your privacy and are committed to protecting your personal data. This policy explains how we collect, use and protect information within the National Youth Hostels app.',p1:'We collect only the data necessary to provide the service: name, email, phone number, and booking dates.',p2:'We do not sell or share your data with third parties for marketing purposes without your explicit consent.',p3:'Booking data is used only to communicate with the relevant hostel management and complete your request.',p4:'Your preferences (favorites, language, dark mode) are stored locally on your device via the browser.',p5:'We use secure protocols to protect any data sent through forms within the app.',p6:'You can request deletion of your data at any time by contacting us on the official email.',p7:'We may update this policy from time to time, and you will be notified of any material changes within the app.',privNote:'By using this app, you agree to the terms of this privacy policy.',setTheme:'App theme',themeLight:'Light',themeDark:'Dark',themeZellige:'Algerian Zellige',themeOriginal:'Original theme',setThemeLight:'Current mode: Light',setThemeDark:'Current mode: Dark',setLang:'Language',setLangDesc:'Choose the app interface language',setNote:'Your preferences are automatically saved on this device.',
     ds:['Mobile operator','National airline','Postal & financial services','Internet & landline'],nums:['National Police','National Gendarmerie','Civil Protection','Emergencies'],
     smartT:'Smart Card',
     smartIntro:'National Youth Hostels Membership Card',
@@ -2857,6 +3160,7 @@ function setLang(l){
   applyLang();
   try{updateHeaderDate()}catch(e){}
   updateSettingsUI();
+  try{renderActivities()}catch(e){}
 }
 
 function applyLang(){
@@ -2922,14 +3226,14 @@ function applyLang(){
 const IMG=id=>'https://lh3.googleusercontent.com/d/'+id;
 
 const SV=[
-  ['fa-star',iconHtml=>openSub('pRating',iconHtml),IMG('1ChQSl9JCfO7lpQk14rceftjcpWfy0YHI')],
   ['fa-calendar-check',iconHtml=>openBook(iconHtml),IMG('1wTdIX-xvB284RsivC2pMU_BA0wBVQEgT')],
-  ['fa-cloud-sun',iconHtml=>{openSub('pWeather',iconHtml);initWeather()},IMG('1N-t0PU8TcqZsdqUc4vd1V3Id2HdplC4B')],
-  ['fa-mosque',iconHtml=>{openSub('pPrayer',iconHtml);initPrayerSelect()},IMG('1eXzmUVI9P5TMPrpGfiGZ6__aBP0T-j17')],
+  ['fa-star',iconHtml=>openSub('pRating',iconHtml),IMG('1ChQSl9JCfO7lpQk14rceftjcpWfy0YHI')],
+  ['fa-people-group',iconHtml=>openSub('pActivities',iconHtml),'https://lh3.googleusercontent.com/d/1_tiMSwr7fbPHEBEXjAQOV_pwCfwFID5D'],
+  ['fa-lightbulb',iconHtml=>{openSub('pSuggestions',iconHtml);initSuggestionsForm()},'https://lh3.googleusercontent.com/d/1pQldFgUJ-lyXE4alOG37KorJTVieCVkr'],
   ['fa-monument',iconHtml=>openTourism(iconHtml),IMG('16T4fT1INZSvtknp_Df0tQV_WuIdOL3ka')],
   ['fa-phone-volume',iconHtml=>{openSub('pNums',iconHtml);renderNums()},IMG('1ICy7g6mBlS7CuuJava5EViR8KeimUBHy')],
-  ['fa-globe',iconHtml=>openSub('pDigital',iconHtml),IMG('1qSqEO6Mpuz9FFqjTZPc19AN-xLYMFpSj')],
-  ['fa-id-card',iconHtml=>openSmartCard(iconHtml),IMG('1hchg-7mFliVo3xavfEqedmcuHES4TEMA')]
+  ['fa-cloud-sun',iconHtml=>{openSub('pWeather',iconHtml);initWeather()},IMG('1N-t0PU8TcqZsdqUc4vd1V3Id2HdplC4B')],
+  ['fa-mosque',iconHtml=>{openSub('pPrayer',iconHtml);initPrayerSelect()},IMG('1eXzmUVI9P5TMPrpGfiGZ6__aBP0T-j17')]
 ];
 
 function getServiceIconHtml(i){
@@ -4571,6 +4875,205 @@ $('chatForm').onsubmit=e=>{
   });
 })();
 
+
+
+/* ===== نشاطات وتبادلات شبابية + سجل الاقتراحات ===== */
+const ACTIVITIES=[
+  {
+    tag:'Blida',
+    tagAr:'البليدة',
+    titleAr:'بيت الشباب بوڨرة (البليدة)',
+    titleEn:'Bougara Youth Hostel (Blida)',
+    descAr:'اختتام الهاكاثون الولائي لصنّاع المحتوى الرقمي للسياحة الشبابية بالبليدة تحت شعار «صُنّاع الإبداع... سُفراء بيوت الشباب». في إطار إحياء الذكرى السادسة والستين لمظاهرات 11 ديسمبر 1960، احتضن بيت الشباب بوقرة خلال 09–12 ديسمبر 2026 فعاليات الهاكاثون بمشاركة نخبة من الشباب المبدعين، لتشجيع الابتكار الرقمي والترويج لبيوت الشباب والمقومات السياحية للولاية. انعقدت لجنة التحكيم يوم 11 ديسمبر بدار الشباب بني مراد، وتُوّج الفائزون في حفل اختتامي بقاعة محمد التوري يوم 12 ديسمبر. مبادرة في إطار مساعي وزارة الشباب لتمكين الشباب من أدوات الإبداع الرقمي وترقية السياحة الشبابية. «شباب مبدع... محتوى هادف... وبيوت شباب أكثر إشعاعًا وانفتاحًا».',
+    descEn:'Closing of the provincial hackathon for digital content creators in youth tourism in Blida, under the motto “Creators of creativity… ambassadors of youth hostels.” Held at Bougara Youth Hostel (9–12 Dec 2026) to mark the 66th anniversary of the 11 December 1960 demonstrations, with young creators promoting hostels and local tourism. Jury met on 11 Dec at Beni Mered Youth House; winners announced on 12 Dec at Mohamed El Touri hall. An initiative under the Ministry of Youth to empower digital creativity and youth tourism.',
+    img:'https://lh3.googleusercontent.com/d/1v_-uZuhNsH-jbBDde0r_zjb4sFqoiK2v',
+    link:'https://www.facebook.com/share/p/1CZ1CTeAB2/'
+  },
+  {
+    tag:'El Kala',
+    tagAr:'القل',
+    titleAr:'جمعية النشاطات لبيت الشباب القل',
+    titleEn:'El Kala Youth Hostel Activities Association',
+    descAr:'استقبلت جمعية نشاطات بيت الشباب القل عدداً من الأطفال والشباب والكشافة، حيث تم التعريف بالجمعية ومجالات نشاطها، وسط تفاعل واهتمام لافت، خاصة مع ما لمسوه من تقارب وتكامل بين أنشطة الجمعية والحركة الكشفية في الأهداف والقيم والعمل الشباني.',
+    descEn:'The El Kala Youth Hostel Activities Association welcomed children, youth and scouts, introducing the association and its fields of action, with strong interest in the shared values between the association and the scouting movement.',
+    img:'https://lh3.googleusercontent.com/d/1NYGctMbimuZGa9x8kz4xTb86-vEIWEhd',
+    link:'https://www.facebook.com/share/p/1WBH6jCALD/'
+  },
+  {
+    tag:'Mostaganem',
+    tagAr:'مستغانم',
+    titleAr:'جمعية نشاطات الشباب اولاد بوزيان (مستغانم)',
+    titleEn:'Ouled Bouziane Youth Activities Association (Mostaganem)',
+    descAr:'اختتام برنامج قافلة الشباب والمواطنة لإحياء الذاكرة الوطنية لسنة 2026. في أجواء مميزة سادتها روح الوطنية والاعتزاز بتاريخ الجزائر المجيد، احتضن المركب الرياضي الجواري الشهيد حماريد الجيلالي ببلدية حجاج، فعاليات اختتام البرنامج تحت إشراف السيد والي ولاية مستغانم، وبالتنسيق مع مديرية الشباب والرياضة، ومن تنظيم جمعية نشاطات الشباب أولاد بوزيان. شهدت المناسبة تأطيراً من الدكتور بليل محمد والقائد تاقي الحاج، وحضوراً لشخصيات محلية وولائية ومشاركة الكشافة الإسلامية الجزائرية (فوج الرجاء حجاج وفوج أول نوفمبر 1994 سيدي علي). محطة ختامية لمسار تربوي يرسّخ قيم المواطنة والانتماء الوطني. تتقدم الجمعية برئاسة السيد نحال عبدالكريم بالشكر للسيد الوالي ومديرية الشباب والرياضة وديوان مؤسسات الشباب وكل المساهمين. معاً من أجل شباب واعٍ ومواطنة فاعلة وذاكرة وطنية حية. تحيا الجزائر، المجد والخلود لشهدائنا الأبرار.',
+    descEn:'Closing of the 2026 Youth & Citizenship Caravan for national memory. Hosted at the local sports complex in Hadjadj under the authority of the Wali of Mostaganem, coordinated with the Youth and Sports Directorate and organized by Ouled Bouziane Youth Activities Association, with scouting participation. A closing stage to strengthen citizenship and national belonging.',
+    img:'https://lh3.googleusercontent.com/d/1jE999AjXOwPLrxk-KUsbhNSYJEg_gWiL',
+    link:'https://www.facebook.com/share/p/1BRYUMNGTm/'
+  },
+  {
+    tag:'Biskra',
+    tagAr:'بسكرة',
+    titleAr:'جمعية نشاطات الشباب طولقة (بسكرة)',
+    titleEn:'Tolga Youth Activities Association (Biskra)',
+    descAr:'من تنظيم الكشافة الإسلامية الجزائرية — المحافظة الولائية بسكرة، وتجسيداً للمشروع الجمعوي الممول من الصندوق الولائي لترقية مبادرات الشباب والممارسات الرياضية لسنة 2026. احتضن بيت الشباب 19 مارس بطولقة الجوالة والدورة التدريبية لمشروع «مبادرون» في طبعته الثانية لفائدة الجوالة (10–12 ديسمبر 2026): سمر كشفي للتعارف مع أناشيد وصيحات وأنشطة متميزة، وجلسة «الاستدامة والخدمة المجتمعية» حول مفهوم الاستدامة ومشاريع تخدم المجتمع المحلي. تحت شعار: «عطاؤك قوة ومبادرتك أثر».',
+    descEn:'Organized by the Algerian Muslim Scouts – Biskra provincial section, under the 2026 provincial youth initiatives fund. Tolga Youth Hostel “19 March” hosted the second edition of the “Moubadirun” training for rover scouts (10–12 Dec 2026): scouting evening and a session on sustainability and community service. Motto: “Your giving is strength, your initiative is impact.”',
+    img:'https://lh3.googleusercontent.com/d/1cXOgaL0UrDWFDW0JCGvU-2-40DU7AAkM',
+    link:'https://www.facebook.com/share/p/1SfFoD2uUa/'
+  },
+  {
+    tag:'Oran',
+    tagAr:'وهران',
+    titleAr:'بيت الشباب بلقاضي الطاهر (وهران)',
+    titleEn:'Belkadi Tahar Youth Hostel (Oran)',
+    descAr:'اختتام التجمع الأول لتربص «المرشد المرافق» الذي نظمه بيت الشباب بلقاضي الطاهر بالتنسيق مع بيت الشباب 50 سرير مارافال. بعد الاستماع إلى آخر توصيات المكونين حول الملاحظات المسجلة في أول خرجة ميدانية، تم تكريم المشاركين والمكون عباس لحول، مع موعد لاحق للتجمع الثاني لتعزيز قدرات الشباب في مجال السياحة الشبانية.',
+    descEn:'Closing of the first gathering of the “Accompanying Guide” training organized by Belkadi Tahar Youth Hostel with Maraval 50-bed Youth Hostel. Participants and trainer Abbas Lahouel were honored, with a later date set for the second gathering to strengthen youth skills in youth tourism.',
+    img:'https://lh3.googleusercontent.com/d/1A2Yov--TbdzCZPjJFX-LPDeqD-pMahqt',
+    link:'https://www.facebook.com/share/p/1HJS94RpM1/'
+  }
+];
+
+function renderActivities(){
+  const g=$('activitiesGrid');
+  if(!g) return;
+  const isAr=lang==='ar';
+  const details=isAr?'التفاصيل':'Details';
+  g.innerHTML=ACTIVITIES.map(a=>`
+    <article class="act-card">
+      <img src="${a.img}" alt="" loading="lazy" onerror="this.style.background='var(--e50)'">
+      <div class="act-body">
+        <span class="act-tag">${isAr?(a.tagAr||a.tag):(a.tag||a.tagAr)}</span>
+        <h3>${isAr?(a.titleAr||a.title):(a.titleEn||a.title)}</h3>
+        <p>${isAr?(a.descAr||a.desc):(a.descEn||a.desc)}</p>
+        <a class="act-details" href="${a.link||'#'}" target="_blank" rel="noopener">${details} <i class="fa-solid fa-arrow-left"></i></a>
+      </div>
+    </article>
+  `).join('');
+  // banner + page title
+  const ban=document.querySelector('#pActivities .act-banner');
+  if(ban){
+    ban.innerHTML=isAr
+      ?'<b>نشاطات وتبادلات شبابية</b><span>أحدث نشاطات جمعيات بيوت الشباب عبر الوطن.</span>'
+      :'<b>Youth Activities & Exchanges</b><span>Latest activities of youth hostel associations nationwide.</span>';
+  }
+  const tit=document.querySelector('#pActivities .sub-title span:last-child');
+  // sub-title structure: head-icon-box + span text
+  const titleSpans=document.querySelectorAll('#pActivities .sub-title span');
+  if(titleSpans.length){
+    const last=titleSpans[titleSpans.length-1];
+    if(last && !last.classList.contains('head-icon-box')){
+      last.textContent=isAr?'نشاطات وتبادلات شبابية':'Youth Activities & Exchanges';
+    }
+  }
+}
+
+function initSuggestionsForm(){
+  const sel=$('sugWilaya');
+  if(sel){
+    const prev=sel.value;
+    sel.innerHTML=W.map((w,i)=>`<option value="${i}">${String(i+1).padStart(2,'0')} — ${wn(i)}</option>`).join('');
+    try{
+      if(prev!=='' && [...sel.options].some(o=>o.value===prev)) sel.value=prev;
+      else sel.value=String(typeof cur==='number'?cur:15);
+    }catch(e){}
+  }
+  const box=$('sugStars');
+  if(box && !box._bound){
+    box._bound=true;
+    box.querySelectorAll('i').forEach(star=>{
+      star.onclick=()=>{
+        const v=+star.dataset.val;
+        box.dataset.value=String(v);
+        box.querySelectorAll('i').forEach((s,i)=>{
+          s.className=i<v?'fa-solid fa-star':'fa-regular fa-star';
+        });
+        const lab=$('sugStarsLabel');
+        if(lab) lab.textContent=v+' / 5';
+      };
+    });
+  }
+}
+
+async function submitSuggestions(e){
+  e.preventDefault();
+  const first=($('sugFirst').value||'').trim();
+  const last=($('sugLast').value||'').trim();
+  const wIdx=+$('sugWilaya').value;
+  const job=($('sugJob').value||'').trim();
+  const text=($('sugText').value||'').trim();
+  const stars=+(($('sugStars')&&$('sugStars').dataset.value)||5);
+  if(!first||!last||!job||!text){
+    alert('يرجى ملء جميع الحقول');
+    return;
+  }
+  const btn=$('sugSubmitBtn');
+  const old=btn?btn.innerHTML:'';
+  if(btn){ btn.disabled=true; btn.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> جاري الإرسال...'; }
+  const payload={
+    _subject:'اقتراح جديد من منصة بيوت الشباب — '+first+' '+last,
+    form_type:'platform_suggestion',
+    first_name:first,
+    last_name:last,
+    wilaya:wn(wIdx),
+    profession:job,
+    suggestion:text,
+    platform_rating:stars+'/5',
+    email:'algerianyouthhostels@gmail.com'
+  };
+  let ok=false;
+  try{
+    // FormSubmit يوجّه مباشرة إلى الإيميل المطلوب
+    const res=await fetch('https://formsubmit.co/ajax/algerianyouthhostels@gmail.com',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({
+        ...payload,
+        _captcha:'false',
+        _template:'table'
+      })
+    });
+    ok=res.ok;
+  }catch(err){}
+  // احتياطي Formspree إن وُجد
+  if(!ok){
+    try{
+      const res2=await fetch(FORMSPREE_ENDPOINT,{
+        method:'POST',
+        headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body:JSON.stringify(payload)
+      });
+      ok=res2.ok;
+    }catch(err){}
+  }
+  if(btn){ btn.disabled=false; btn.innerHTML=old; }
+  if(ok){
+    alert('شكراً لك! تم إرسال اقتراحك بنجاح.');
+    try{$('suggestionsForm').reset();}catch(x){}
+    const box=$('sugStars');
+    if(box){
+      box.dataset.value='5';
+      box.querySelectorAll('i').forEach((s,i)=>{s.className='fa-solid fa-star'});
+      const lab=$('sugStarsLabel'); if(lab) lab.textContent='5 / 5';
+    }
+  }else{
+    // fallback mailto
+    const body=encodeURIComponent(
+      'الاسم: '+first+'\nاللقب: '+last+'\nالولاية: '+wn(wIdx)+'\nالمهنة: '+job+'\nالتقييم: '+stars+'/5\n\nالاقتراح:\n'+text
+    );
+    window.location.href='mailto:algerianyouthhostels@gmail.com?subject='+encodeURIComponent('اقتراح منصة بيوت الشباب')+'&body='+body;
+  }
+}
+
+// عند فتح النشاطات عبّئ الشبكة
+(function(){
+  const _open=window.openSub;
+  if(typeof _open==='function' && !_open._actHook){
+    window.openSub=function(id, iconHtml){
+      _open(id, iconHtml);
+      if(id==='pActivities') try{renderActivities()}catch(e){}
+      if(id==='pSuggestions') try{initSuggestionsForm()}catch(e){}
+    };
+    window.openSub._actHook=true;
+  }
+})();
 
 function openSmartCard(customIconHtml=null){
   openSub('pSmartCard', customIconHtml);
