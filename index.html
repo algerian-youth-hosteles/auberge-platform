@@ -44,7 +44,7 @@ input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:tex
 .sh h2{font-size:1.02rem;font-weight:800}
 .sh::before{content:"";width:9px;height:9px;transform:rotate(45deg);background:var(--gold);flex:none;box-shadow:0 0 0 3px rgba(201,162,75,.25)}
 .sh::after{content:"";flex:1;height:1.5px;background:linear-gradient(90deg,var(--gold),transparent)}
-.banner{margin:0 18px 16px;padding:14px 16px;border-radius:22px;color:#fff;background:linear-gradient(145deg,rgba(3,46,36,.7),rgba(3,46,36,.9)),url('https://lh3.googleusercontent.com/d/1VVQuCHwJKsZEE58vOxnoUd-jVbXeNotI') center/100% 100% no-repeat;border:1.5px solid var(--gold);box-shadow:var(--sh)}
+.banner{margin:0 18px 16px;padding:14px 14px 14px 14px;border-radius:22px;color:#fff;background:linear-gradient(145deg,rgba(3,46,36,.7),rgba(3,46,36,.9)),url('https://lh3.googleusercontent.com/d/1VVQuCHwJKsZEE58vOxnoUd-jVbXeNotI') center/cover no-repeat;border:1.5px solid var(--gold);box-shadow:var(--sh);display:flex;align-items:center;gap:14px;flex-direction:row}
 .banner h3{font-size:.98rem;font-weight:800;line-height:1.45}.banner p{font-size:.72rem;color:var(--gold2);font-weight:600;margin:4px 0 10px}.banner .btn{width:auto;padding:8px 16px;font-size:.78rem;border-radius:14px}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 8px;text-align:center;padding:0 14px;margin-bottom:20px}
 .service{display:flex;flex-direction:column;align-items:center;background:none;border:0}
@@ -606,7 +606,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
   .stat b{font-size:1.15rem}
   .stat small{font-size:.75rem}
 
-  .banner{max-width:100%;margin:0 0 20px;padding:18px 22px}
+  .banner{max-width:100%;margin:0 0 20px;padding:16px 18px}
   .banner h3{font-size:1.15rem}
   .banner p{font-size:.8rem}
   .sh{padding:0 2px;margin-bottom:14px}
@@ -1517,13 +1517,10 @@ body.has-offline .app{padding-top:34px}
   background:rgba(3,46,36,.4);
   display:grid;place-items:center;
   box-shadow:0 4px 12px rgba(0,0,0,.22);
-  animation:smartBlink 6s ease-in-out infinite;
+  opacity:1;visibility:visible;
 }
 .smart-header-btn img{width:100%;height:100%;object-fit:cover;display:block}
-@keyframes smartBlink{
-  0%,66.6%{opacity:1;transform:scale(1);visibility:visible}
-  66.7%,100%{opacity:0;transform:scale(.85);visibility:hidden}
-}
+.smart-header-btn:active{transform:scale(.94)}
 
 /* نشاطات شبابية */
 .act-grid{display:grid;gap:14px}
@@ -1607,6 +1604,104 @@ body.has-offline .app{padding-top:34px}
 .act-details:active{transform:scale(.97)}
 .act-details i{font-size:.75rem}
 [data-theme=zellige] .act-details{color:#8b5a2b;border-color:rgba(139,90,43,.4);background:rgba(201,162,75,.18)}
+
+
+/* أيقونة موقعي في البانر */
+.banner-text{flex:1;min-width:0;text-align:right}
+[dir=ltr] .banner-text{text-align:left}
+.banner-text h3{margin:0}
+.banner-text p{margin:4px 0 10px}
+.banner-loc{
+  flex:none;
+  width:56px;height:56px;
+  border-radius:50%;
+  border:2.5px solid var(--gold2);
+  background:#0a2e24;
+  box-shadow:0 6px 16px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.25);
+  display:grid;place-items:center;
+  padding:0;
+  cursor:pointer;
+  overflow:hidden;
+  position:relative;
+}
+.banner-loc:active{transform:scale(.94)}
+.banner-loc.loading{animation:locPulse 1.2s ease-in-out infinite}
+@keyframes locPulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(240,217,140,.45)}
+  50%{box-shadow:0 0 0 10px rgba(240,217,140,0)}
+}
+[data-theme=zellige] .banner-loc{
+  border-color:#f0d98c;
+  background:
+    radial-gradient(circle at 30% 25%,rgba(255,255,255,.2),transparent 55%),
+    linear-gradient(145deg,rgba(201,162,75,.45),rgba(26,18,8,.7));
+}
+/* في الواجهة العربية: النص يمين والأيقونة تبقى في الطرف الآخر بشكل متوازن */
+[dir=rtl] .banner{flex-direction:row}
+[dir=ltr] .banner{flex-direction:row}
+
+#nearbyMap{width:100%;height:280px;border-radius:18px;border:2px solid var(--gold);overflow:hidden;margin-bottom:14px;background:#1a2a22}
+.nearby-list{display:grid;gap:12px}
+.nearby-card{
+  background:var(--card);border:1.5px solid var(--gs);border-radius:18px;
+  padding:14px 16px;box-shadow:var(--sh);
+}
+.nearby-card b{display:block;font-size:.92rem;font-weight:800;margin-bottom:4px;color:var(--text)}
+.nearby-card .nd{font-size:.78rem;color:var(--muted);font-weight:600;margin-bottom:8px;line-height:1.5}
+.nearby-card .ndist{
+  display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;
+  background:rgba(201,162,75,.15);border:1px solid var(--gs);color:var(--e7);
+  font-size:.74rem;font-weight:800;margin-bottom:10px;
+}
+.nearby-actions{display:flex;gap:8px;flex-wrap:wrap}
+.nearby-actions .btn{width:auto;padding:8px 12px;font-size:.78rem;border-radius:12px}
+.nearby-empty{text-align:center;padding:24px 12px;color:var(--muted);font-weight:700;line-height:1.7}
+
+
+.banner-loc-wrap{
+  flex:none;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:5px;
+  max-width:64px;
+}
+.banner-loc img,
+#bannerLocImg{
+  width:100%;height:100%;
+  object-fit:cover;
+  display:block;
+  border-radius:50%;
+}
+.banner-loc-label{
+  font-size:.68rem;
+  font-weight:800;
+  color:#f0d98c;
+  text-align:center;
+  line-height:1.2;
+  text-shadow:0 1px 3px rgba(0,0,0,.55);
+  white-space:nowrap;
+}
+[data-theme=zellige] .banner-loc-label{color:#f5e6a8}
+
+
+.banner-loc-new{
+  font-size:.78rem;
+  font-weight:800;
+  letter-spacing:.04em;
+  color:#f0d98c;
+  line-height:1;
+  text-shadow:
+    0 0 6px rgba(255,255,255,.95),
+    0 0 12px rgba(255,255,255,.55),
+    0 0 18px rgba(240,217,140,.45),
+    0 1px 2px rgba(0,0,0,.5);
+  animation:newBlink 3s ease-in-out infinite;
+}
+@keyframes newBlink{
+  0%,66.66%{opacity:1;visibility:visible}
+  66.67%,100%{opacity:0;visibility:hidden}
+}
 
 </style>
 </head>
@@ -1694,7 +1789,20 @@ body.has-offline .app{padding-top:34px}
   </div>
 </div>
 <main class="content">
-  <div class="banner"><h3 data-t="bannerT">اكتشف بيوت الشباب<br>عبر 58 ولاية</h3><p data-t="bannerD">إقامة مريحة وبسعر رمزي في كل مكان</p><button class="btn" type="button" onclick="openMap()"><i class="fa-solid fa-map"></i> <span data-t="bannerB">تصفح الخريطة</span></button></div>
+  <div class="banner">
+    <div class="banner-text">
+      <h3 data-t="bannerT">اكتشف بيوت الشباب<br>عبر 58 ولاية</h3>
+      <p data-t="bannerD">إقامة مريحة وبسعر رمزي في كل مكان</p>
+      <button class="btn" type="button" onclick="openMap()"><i class="fa-solid fa-map"></i> <span data-t="bannerB">تصفح الخريطة</span></button>
+    </div>
+    <div class="banner-loc-wrap">
+      <span class="banner-loc-new" id="bannerLocNew" data-t="locNew">جديد</span>
+      <button type="button" class="banner-loc" id="bannerLocBtn" onclick="openNearbyHostels()" title="موقعي">
+        <img src="https://lh3.googleusercontent.com/d/1OV3D2od9hifXHjbolfilt8ZIcLpPmAK5" alt="" id="bannerLocImg">
+      </button>
+      <span class="banner-loc-label" id="bannerLocLabel" data-t="locBtn">موقعي</span>
+    </div>
+  </div>
   <div class="sh"><h2 data-t="secS">خدماتنا</h2></div>
   <div class="grid" id="services"></div>
   <div class="sh"><h2 data-t="secH">بيوت الشباب النموذجية</h2></div>
@@ -2101,6 +2209,16 @@ body.has-offline .app{padding-top:34px}
 
 
 <!-- البطاقة الذكية -->
+
+
+<div class="sub" id="pNearby">
+  <div class="sub-head"><div class="sub-title"><span class="head-icon-box" id="ico_pNearby"><i class="fa-solid fa-location-crosshairs"></i></span><span data-t="nearbyT">بيوت الشباب القريبة</span></div><div class="ib" onclick="closeSubs()"><i class="fa-solid fa-xmark"></i></div></div>
+  <div class="sub-body">
+    <div class="note" id="nearbyStatus" style="margin-bottom:12px">جاري تحديد موقعك...</div>
+    <div id="nearbyMap"></div>
+    <div class="nearby-list" id="nearbyList"></div>
+  </div>
+</div>
 
 <div class="sub" id="pActivities">
   <div class="sub-head"><div class="sub-title"><span class="head-icon-box" id="ico_pActivities"><img src="https://lh3.googleusercontent.com/d/1_tiMSwr7fbPHEBEXjAQOV_pwCfwFID5D" alt="" loading="lazy"/></span><span>نشاطات وتبادلات شبابية</span></div><div class="ib" onclick="closeSubs()"><i class="fa-solid fa-xmark"></i></div></div>
@@ -2906,7 +3024,7 @@ const HOST={
 
 const T={
   ar:{
-    brand:'منصة بيوت الشباب الوطنية',ministry:'صفحة بيوت الشباب الوطنية',bannerT:'اكتشف بيوت الشباب<br>عبر 58 ولاية',bannerD:'إقامة مريحة وبسعر رمزي في كل مكان',bannerB:'تصفح الخريطة',secS:'خدماتنا',secH:'بيوت الشباب النموذجية',secN:'الجزائر بالأرقام',stW:'ولاية',stH:'بيت مسجّل',stS:'خدمة',n0:'الرئيسية',n1:'التسجيل',n2:'المفضلة',n3:'المساعد',svc:['أحجز الآن','التقييم','نشاطات شبابية','سجل الاقتراحات','معالم سياحية','أرقام تهمك','الطقس','صلاتي'],rateT:'تقييم المؤسسة',rateClean:'النظافة',rateRec:'الاستقبال',rateLoc:'الموقع',ratePrice:'السعر',rateSend:'إرسال التقييم',rateSuccess:'شكراً لك! تم إرسال تقييمك بنجاح وتحديث قائمة البيوت النموذجية.',profileT:'تسجيل الدخول',mail:'البريد الإلكتروني',pfPass:'كلمة المرور',pfName:'الاسم واللقب',pfSubmit:'تسجيل الدخول',pfSuccess:'تمت العملية بنجاح!',favT:'بيوت الشباب المفضلة',favEmpty:'لا توجد بيوت شباب مفضلة مضافة حالياً.',menuAbout:'حول التطبيق',menuRules:'القانون الداخلي',menuPrivacy:'سياسة الخصوصية',menuContact:'تواصل معنا',menuSettings:'الإعدادات',menuShare:'شارك التطبيق',asTitle:'المساعد الذكي',asSub:'اسألني عن أي ولاية، بيت شباب، مدير، أسعار أو أرقام',welcome:'أهلاً بك! أنا المساعد الذكي، يمكنك كتابة اسم أي ولاية مثل (قسنطينة، وهران، تيميمون) أو اسم بيت شباب وسأعرض لك كامل معلوماته مباشرة.',ph:'اكتب استفسارك هنا (مثلاً: قسنطينة)...',mapT:'خريطة الولايات الـ 58',mapSel:'🔍 ابحث عن ولاية لتحديد موقعها...',details:'التفاصيل',hostsIn:'بيوت الشباب في الولاية',noH:'لا توجد بيوت مسجّلة بعد',noHD:'يمكنك البحث عن بيوت الشباب في هذه الولاية على خرائط Google.',onMap:'استعراض على الخريطة',wOf:'ولاية ',hw:'بيت مسجّل',beds:'سرير',rooms:'غرف',price:'دج / ليلة',wil:'الولاية',mgr:'مدير المؤسسة',tel:'الهاتف',book:'احجز في هذه المؤسسة',call:'اتصل مباشرة',loc:'الموقع على الخريطة',bookT:'استمارة الحجز',bookNotice:'(الاستمارة تجريبية فقط لم تدخل الخدمة بعد)',calcTitle:'تفاصيل تكلفة المبيت:',calcTotal:'المبلغ الإجمالي المتوقع:',fW:'الولاية',fH:'بيت الشباب',fN:'الاسم واللقب',fP:'رقم الهاتف',fA:'الوصول',fD:'المغادرة',fBedsTotal:'عدد الأسرة',fBedsAvail:'المتاحة',fBedsRes:'المحجوزة',fC:'عدد الأفراد',fR:'نوع الغرفة',rm:['غرفة فردية','غرفة جماعية','جناح عائلي'],send:'أرسل الطلب',sending:'جارٍ الإرسال...',bookSuccess:'تم إرسال طلب الحجز بنجاح! سنتواصل معك قريباً لتأكيد الحجز.',bookFail:'تعذر إرسال الطلب، يرجى المحاولة مرة أخرى أو الاتصال مباشرة.',bookNote:'يتم إرسال طلب الحجز مباشرة إلى إدارة المؤسسة للمراجعة والتأكيد.',badDate:'تاريخ المغادرة يجب أن يكون بعد تاريخ الوصول.',noTel:'لا يوجد رقم هاتف مؤكد لهذه المؤسسة بعد. تم نسخ الطلب لترسله إليها مباشرة.',prT:'مواقيت الصلاة - ',prSel:'اختر الولاية لمتابعة مواقيت الصلاة:',next:'الصلاة القادمة',prNote:'المصدر: Aladhan - طريقة وزارة الشؤون الدينية الجزائرية',pn:{Fajr:'الفجر',Sunrise:'الشروق',Dhuhr:'الظهر',Asr:'العصر',Maghrib:'المغرب',Isha:'العشاء'},wT:'الطقس عبر التراب الوطني',wSel:'اختر الولاية لمتابعة الطقس:',feels:'الإحساس',hum:'الرطوبة',wind:'الرياح',wNote:'المصدر: Open-Meteo',now:'الآن',today:'اليوم',wc:['صافٍ','غائم جزئياً','غائم','ضباب','رذاذ','مطر','ثلج','زخات مطر','عاصفة رعدية'],digT:'خدمات أخرى',tourT:'معالم سياحية',tourMain:'السياحة في الجزائر',tourSub:'دليل المعالم الوطنية',tMap:'عرض على الخريطة',mapBtn:'الخريطة',hDet:'تفاصيل',officialWeb:'الموقع الرسمي',openExt:'فتح خارجياً',printBtn:'طباعة الوصل',closeBtn:'إغلاق',okBtn:'حسناً',
+    brand:'منصة بيوت الشباب الوطنية',ministry:'صفحة بيوت الشباب الوطنية',bannerT:'اكتشف بيوت الشباب<br>عبر 58 ولاية',bannerD:'إقامة مريحة وبسعر رمزي في كل مكان',bannerB:'تصفح الخريطة',nearbyT:'Nearby youth hostels',locBtn:'My location',locNew:'New',nearbyT:'بيوت الشباب القريبة',locBtn:'موقعي',locNew:'جديد',secS:'خدماتنا',secH:'بيوت الشباب النموذجية',secN:'الجزائر بالأرقام',stW:'ولاية',stH:'بيت مسجّل',stS:'خدمة',n0:'الرئيسية',n1:'التسجيل',n2:'المفضلة',n3:'المساعد',svc:['أحجز الآن','التقييم','نشاطات شبابية','سجل الاقتراحات','معالم سياحية','أرقام تهمك','الطقس','صلاتي'],rateT:'تقييم المؤسسة',rateClean:'النظافة',rateRec:'الاستقبال',rateLoc:'الموقع',ratePrice:'السعر',rateSend:'إرسال التقييم',rateSuccess:'شكراً لك! تم إرسال تقييمك بنجاح وتحديث قائمة البيوت النموذجية.',profileT:'تسجيل الدخول',mail:'البريد الإلكتروني',pfPass:'كلمة المرور',pfName:'الاسم واللقب',pfSubmit:'تسجيل الدخول',pfSuccess:'تمت العملية بنجاح!',favT:'بيوت الشباب المفضلة',favEmpty:'لا توجد بيوت شباب مفضلة مضافة حالياً.',menuAbout:'حول التطبيق',menuRules:'القانون الداخلي',menuPrivacy:'سياسة الخصوصية',menuContact:'تواصل معنا',menuSettings:'الإعدادات',menuShare:'شارك التطبيق',asTitle:'المساعد الذكي',asSub:'اسألني عن أي ولاية، بيت شباب، مدير، أسعار أو أرقام',welcome:'أهلاً بك! أنا المساعد الذكي، يمكنك كتابة اسم أي ولاية مثل (قسنطينة، وهران، تيميمون) أو اسم بيت شباب وسأعرض لك كامل معلوماته مباشرة.',ph:'اكتب استفسارك هنا (مثلاً: قسنطينة)...',mapT:'خريطة الولايات الـ 58',mapSel:'🔍 ابحث عن ولاية لتحديد موقعها...',details:'التفاصيل',hostsIn:'بيوت الشباب في الولاية',noH:'لا توجد بيوت مسجّلة بعد',noHD:'يمكنك البحث عن بيوت الشباب في هذه الولاية على خرائط Google.',onMap:'استعراض على الخريطة',wOf:'ولاية ',hw:'بيت مسجّل',beds:'سرير',rooms:'غرف',price:'دج / ليلة',wil:'الولاية',mgr:'مدير المؤسسة',tel:'الهاتف',book:'احجز في هذه المؤسسة',call:'اتصل مباشرة',loc:'الموقع على الخريطة',bookT:'استمارة الحجز',bookNotice:'(الاستمارة تجريبية فقط لم تدخل الخدمة بعد)',calcTitle:'تفاصيل تكلفة المبيت:',calcTotal:'المبلغ الإجمالي المتوقع:',fW:'الولاية',fH:'بيت الشباب',fN:'الاسم واللقب',fP:'رقم الهاتف',fA:'الوصول',fD:'المغادرة',fBedsTotal:'عدد الأسرة',fBedsAvail:'المتاحة',fBedsRes:'المحجوزة',fC:'عدد الأفراد',fR:'نوع الغرفة',rm:['غرفة فردية','غرفة جماعية','جناح عائلي'],send:'أرسل الطلب',sending:'جارٍ الإرسال...',bookSuccess:'تم إرسال طلب الحجز بنجاح! سنتواصل معك قريباً لتأكيد الحجز.',bookFail:'تعذر إرسال الطلب، يرجى المحاولة مرة أخرى أو الاتصال مباشرة.',bookNote:'يتم إرسال طلب الحجز مباشرة إلى إدارة المؤسسة للمراجعة والتأكيد.',badDate:'تاريخ المغادرة يجب أن يكون بعد تاريخ الوصول.',noTel:'لا يوجد رقم هاتف مؤكد لهذه المؤسسة بعد. تم نسخ الطلب لترسله إليها مباشرة.',prT:'مواقيت الصلاة - ',prSel:'اختر الولاية لمتابعة مواقيت الصلاة:',next:'الصلاة القادمة',prNote:'المصدر: Aladhan - طريقة وزارة الشؤون الدينية الجزائرية',pn:{Fajr:'الفجر',Sunrise:'الشروق',Dhuhr:'الظهر',Asr:'العصر',Maghrib:'المغرب',Isha:'العشاء'},wT:'الطقس عبر التراب الوطني',wSel:'اختر الولاية لمتابعة الطقس:',feels:'الإحساس',hum:'الرطوبة',wind:'الرياح',wNote:'المصدر: Open-Meteo',now:'الآن',today:'اليوم',wc:['صافٍ','غائم جزئياً','غائم','ضباب','رذاذ','مطر','ثلج','زخات مطر','عاصفة رعدية'],digT:'خدمات أخرى',tourT:'معالم سياحية',tourMain:'السياحة في الجزائر',tourSub:'دليل المعالم الوطنية',tMap:'عرض على الخريطة',mapBtn:'الخريطة',hDet:'تفاصيل',officialWeb:'الموقع الرسمي',openExt:'فتح خارجياً',printBtn:'طباعة الوصل',closeBtn:'إغلاق',okBtn:'حسناً',
     aboutTitle:'عن المنصة',aboutDesc:'منصة «بيوت الشباب الوطنية» يعرّف الزائر ببيوت الشباب عبر مختلف ولايات الجزائر الـ 58 وأسعار المبيت فيها، ويسهّل الاطلاع على مواقعها وصورها وحجز الإقامة وتقييم الخدمات، مع دليل شامل للمعالم السياحية والتاريخية في الجزائر.',aboutFeat:'مميزات التطبيق',feat1t:'بيوت الشباب عبر 58 ولاية',feat1d:'معلومات، صور، وأسعار المبيت الرمزية لكل ليلة.',feat2t:'الموقع على الخريطة',feat2d:'عرض مباشر وتحديد المواقع في تطبيق خرائط Google.',feat3t:'استمارة الحجز',feat3d:'اختيار بيت الشباب وتواريخ الإقامة وإرسال الطلب بسهولة.',feat4t:'تقييم الخدمات',feat4d:'رأي الزائر يساعد على تحسين الاستقبال والإقامة.',feat5t:'السياحة في الجزائر',feat5d:'أبرز المعالم الأثرية، الطبيعية، الصحراوية والتاريخية.',feat6t:'المساعد الذكي',feat6d:'إجابات سريعة وتفاعلية عن البيوت، الأسعار، والمعالم.',feat7t:'المفضلة والوضع الليلي',feat7d:'احفظ ما يعجبك وتصفح براحة تامة في أي وقت.',creatorBy:'تصميم وإعداد',creatorRole:'إطار إداري تابع لوزارة الشباب',appInfo:'معلومات التطبيق',infoVer:'الإصدار',infoOrg:'الجهة',infoScope:'النطاق',infoScopeV:'كل ولايات الجزائر (58)',infoYear:'السنة',copyright:'جميع الحقوق محفوظة © 2026 · R.Djamel Eddine',rulesTitle:'القانون الداخلي لبيوت الشباب',rulesIntro:'يهدف هذا النظام إلى ضمان إقامة مريحة وآمنة لجميع النزلاء، والحفاظ على جودة الخدمات والمرافق في بيوت الشباب الوطنية عبر التراب الوطني.',r1:'الالتزام بمواعيد الدخول والخروج المحددة من إدارة البيت، مع إشعار مسبق في حالة التأخير.',r2:'المحافظة على نظافة الغرف والمرافق المشتركة، وعدم إتلاف الممتلكات أو الأثاث.',r3:'احترام خصوصية النزلاء الآخرين وتجنب الضوضاء بعد الساعة 22:00.',r4:'يُمنع التدخين داخل الغرف والمساحات المغلقة، ويُسمح به فقط في الأماكن المخصصة.',r5:'يُحظر إدخال المواد المحظورة أو الأسلحة أو أي مواد تشكل خطراً على السلامة.',r6:'تسجيل بيانات النزيل كاملة عند الوصول وتقديم بطاقة الهوية أو جواز السفر.',r7:'احترام تعليمات الموظفين والمديرين والتعاون معهم لضمان سير الإقامة بسلاسة.',r8:'في حالة مخالفة هذه القواعد، تحتفظ الإدارة بحق إنهاء الإقامة دون استرداد الرسوم.',rulesNote:'هذا النظام صادر وفقاً لتوجيهات وزارة الشباب ويُطبَّق في جميع بيوت الشباب المسجّلة.',contactTitle:'نحن هنا لمساعدتك',contactIntro:'لأي استفسار حول بيوت الشباب أو اقتراحاتكم لتحسين الخدمة، يمكنكم التواصل معنا عبر القنوات التالية:',cEmail:'البريد الإلكتروني',cPhone:'فيسبوك',cWeb:'الموقع الرسمي',cAddr:'العنوان',cAddrV:'الجزائر العاصمة',cHours:'ساعات العمل',cHoursV:'7 / 7 أيام<br>24 / 24 ساعة',privTitle:'سياسة الخصوصية',privIntro:'نحترم خصوصيتك ونلتزم بحماية بياناتك الشخصية. توضح هذه السياسة كيف نجمع المعلومات ونستخدمها ونحميها داخل تطبيق بيوت الشباب الوطنية.',p1:'نجمع فقط البيانات الضرورية لتقديم الخدمة: الاسم، البريد الإلكتروني، رقم الهاتف، وتواريخ الحجز.',p2:'لا نبيع أو نشارك بياناتك مع أطراف ثالثة لأغراض تسويقية دون موافقتك الصريحة.',p3:'تُستخدم بيانات الحجز فقط للتواصل مع إدارة بيت الشباب المعني وإتمام طلبك.',p4:'يتم تخزين تفضيلاتك (المفضلة، اللغة، الوضع الليلي) محلياً على جهازك عبر المتصفح.',p5:'نستخدم بروتوكولات آمنة لحماية أي بيانات تُرسل عبر النماذج داخل التطبيق.',p6:'يمكنك طلب حذف بياناتك في أي وقت عبر التواصل معنا على البريد الرسمي.',p7:'قد نحدّث هذه السياسة من وقت لآخر، وسيتم إشعاركم بأي تغييرات جوهرية داخل التطبيق.',privNote:'باستخدامك لهذا التطبيق، فإنك توافق على بنود سياسة الخصوصية هذه.',setTheme:'سمة التطبيق',themeLight:'نهاري',themeDark:'ليلي',themeZellige:'زليج جزائري',themeOriginal:'الثيم الأصلي',setThemeLight:'الوضع الحالي: نهاري',setThemeDark:'الوضع الحالي: ليلي',setLang:'اللغة',setLangDesc:'اختر لغة واجهة التطبيق',setNote:'يتم حفظ تفضيلاتك تلقائياً على هذا الجهاز.',
     ds:['متعامل الهاتف النقال','شركة الطيران الوطنية','الخدمات البريدية والمالية','إنترنت وهاتف ثابت'],nums:['الأمن الوطني','الدرك الوطني','الحماية المدنية','استعجالات'],
     smartT:'البطاقة الذكية',
@@ -5074,6 +5192,122 @@ async function submitSuggestions(e){
     window.openSub._actHook=true;
   }
 })();
+
+
+/* ===== بيوت الشباب القريبة (GPS) ===== */
+let nearbyMap=null, nearbyMarkers=[], userMarker=null;
+
+function haversineKm(lat1,lon1,lat2,lon2){
+  const R=6371, toRad=d=>d*Math.PI/180;
+  const dLat=toRad(lat2-lat1), dLon=toRad(lon2-lon1);
+  const a=Math.sin(dLat/2)**2 + Math.cos(toRad(lat1))*Math.cos(toRad(lat2))*Math.sin(dLon/2)**2;
+  return R*2*Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+}
+
+function hostelApproxCoords(wCode, k){
+  const wi=wCode-1;
+  if(!W[wi]) return null;
+  const baseLat=W[wi][1], baseLng=W[wi][2];
+  // إزاحة بسيطة ثابتة حتى لا تتراكب بيوت نفس الولاية
+  const off=((k%5)-2)*0.018 + (wCode%3)*0.004;
+  const off2=((k%3)-1)*0.016;
+  return {lat:baseLat+off, lng:baseLng+off2};
+}
+
+function openNearbyHostels(){
+  const btn=$('bannerLocBtn');
+  if(btn) btn.classList.add('loading');
+  openSub('pNearby');
+  const st=$('nearbyStatus');
+  const isAr=lang==='ar';
+  if(st) st.textContent=isAr?'جاري طلب إذن الموقع...':'Requesting location permission...';
+  if(!navigator.geolocation){
+    if(st) st.textContent=isAr?'جهازك لا يدعم تحديد الموقع.':'Geolocation is not supported.';
+    if(btn) btn.classList.remove('loading');
+    return;
+  }
+  navigator.geolocation.getCurrentPosition(
+    pos=>{
+      if(btn) btn.classList.remove('loading');
+      const lat=pos.coords.latitude, lng=pos.coords.longitude;
+      renderNearby(lat, lng);
+    },
+    err=>{
+      if(btn) btn.classList.remove('loading');
+      let msg=isAr?'تعذر الحصول على موقعك. ':'Location unavailable. ';
+      if(err && err.code===1) msg=isAr?'يرجى السماح بإذن الموقع (GPS) من إعدادات المتصفح/الهاتف.':'Please allow location (GPS) permission.';
+      else if(err && err.code===2) msg=isAr?'تعذر تحديد الموقع. تأكد من تفعيل GPS.':'Unable to determine location. Enable GPS.';
+      else if(err && err.code===3) msg=isAr?'انتهت مهلة تحديد الموقع. حاول مجدداً.':'Location request timed out.';
+      if(st) st.textContent=msg;
+      $('nearbyList').innerHTML=`<div class="nearby-empty">${msg}</div>`;
+    },
+    {enableHighAccuracy:true, timeout:15000, maximumAge:30000}
+  );
+}
+
+function renderNearby(userLat, userLng){
+  const isAr=lang==='ar';
+  const st=$('nearbyStatus');
+  const MAX_KM=40;
+  const found=[];
+  Object.keys(HOST).forEach(wk=>{
+    const wCode=+wk;
+    (HOST[wCode]||[]).forEach((h,k)=>{
+      const c=hostelApproxCoords(wCode,k);
+      if(!c) return;
+      const d=haversineKm(userLat,userLng,c.lat,c.lng);
+      if(d<=MAX_KM) found.push({h,w:wCode,k,d,lat:c.lat,lng:c.lng});
+    });
+  });
+  found.sort((a,b)=>a.d-b.d);
+  if(st){
+    st.textContent=isAr
+      ? (found.length?`تم العثور على ${found.length} بيت شباب ضمن ${MAX_KM} كم من موقعك.`:`لا توجد بيوت شباب مسجّلة ضمن ${MAX_KM} كم من موقعك الحالي.`)
+      : (found.length?`Found ${found.length} hostel(s) within ${MAX_KM} km.`:`No registered hostels within ${MAX_KM} km.`);
+  }
+  // map
+  try{
+    if(nearbyMap){ nearbyMap.remove(); nearbyMap=null; }
+    nearbyMarkers=[];
+    nearbyMap=L.map('nearbyMap',{zoomControl:true}).setView([userLat,userLng], found.length?10:7);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+      maxZoom:18, attribution:'© OpenStreetMap'
+    }).addTo(nearbyMap);
+    userMarker=L.circleMarker([userLat,userLng],{
+      radius:10, color:'#c9a24b', weight:3, fillColor:'#0d9488', fillOpacity:0.9
+    }).addTo(nearbyMap).bindPopup(isAr?'موقعك':'You are here');
+    const bounds=[[userLat,userLng]];
+    found.forEach(item=>{
+      const m=L.marker([item.lat,item.lng]).addTo(nearbyMap)
+        .bindPopup(`<b>${hn(item.h)}</b><br>${item.d.toFixed(1)} km`);
+      nearbyMarkers.push(m);
+      bounds.push([item.lat,item.lng]);
+    });
+    if(bounds.length>1) nearbyMap.fitBounds(bounds,{padding:[30,30], maxZoom:12});
+    setTimeout(()=>{ try{nearbyMap.invalidateSize()}catch(e){} }, 350);
+  }catch(e){
+    console.warn(e);
+  }
+  // list
+  const list=$('nearbyList');
+  if(!found.length){
+    list.innerHTML=`<div class="nearby-empty">${isAr?'وسّع نطاق البحث أو تصفّح الخريطة العامة للولايات.':'Browse the general wilaya map for more options.'}</div>`;
+    return;
+  }
+  list.innerHTML=found.map(item=>{
+    const tel=okP(item.h.p)?item.h.p:'—';
+    return `<div class="nearby-card">
+      <span class="ndist"><i class="fa-solid fa-route"></i> ${item.d.toFixed(1)} ${isAr?'كم':'km'}</span>
+      <b>${hn(item.h)}</b>
+      <div class="nd">${isAr?'ولاية':'Wilaya'} ${wn(item.w-1)} · ${item.h.pr} ${isAr?'دج/ليلة':'DZD/night'}</div>
+      <div class="nearby-actions">
+        <button class="btn" type="button" onclick="openHostDetail(${item.w},${item.k})"><i class="fa-solid fa-circle-info"></i> ${isAr?'التفاصيل':'Details'}</button>
+        <button class="btn dark" type="button" onclick="bookHost(${item.w},${item.k})"><i class="fa-solid fa-calendar-check"></i> ${isAr?'احجز':'Book'}</button>
+        ${okP(item.h.p)?`<button class="btn" type="button" onclick="dialPhone('${firstTel(item.h.p)}')"><i class="fa-solid fa-phone"></i> ${isAr?'اتصل':'Call'}</button>`:''}
+      </div>
+    </div>`;
+  }).join('');
+}
 
 function openSmartCard(customIconHtml=null){
   openSub('pSmartCard', customIconHtml);
