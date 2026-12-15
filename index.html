@@ -4067,8 +4067,11 @@ function submitProfile(e){
 
 // إحداثيات أدق لبعض البيوت (مفتاح: رمز_الولاية-الفهرس)
 const HOST_COORDS = {
-  '25-0': [36.2633, 6.6936], '25-1': [36.3480, 6.5800], '25-2': [36.3650, 6.6140],
-  '25-3': [36.2470, 6.5700], '25-4': [36.3720, 6.6120],
+  '25-0': [36.2635, 6.6938], /* نوايلي محمد - الخروب */
+  '25-1': [36.3482, 6.5805], /* كمال ديلمي - بوصوف */
+  '25-2': [36.3652, 6.6142], /* بشتارزي الزوبير - فيلالي */
+  '25-3': [36.2472, 6.5705], /* مالكي ساعد - علي منجلي */
+  '25-4': [36.3725, 6.6125], /* بن جدو بوسعدية - سيدي مسيد */
   '1-0': [27.8742, -0.2939], '1-1': [27.7700, -0.2600], '1-2': [28.0200, -0.2500],
   '1-3': [27.2300, -0.2000], '1-4': [26.7167, 0.1667], '1-5': [26.9667, 1.0833],
   '5-0': [35.5559, 6.1741], '5-1': [35.2500, 6.3500], '5-2': [35.5550, 6.1800],
@@ -5512,11 +5515,14 @@ function haversineKm(lat1,lon1,lat2,lon2){
 function hostelApproxCoords(wCode, k){
   const wi=wCode-1;
   if(!W[wi]) return null;
+  const key=wCode+'-'+k;
+  if(typeof HOST_COORDS!=='undefined' && HOST_COORDS[key]){
+    return {lat:HOST_COORDS[key][0], lng:HOST_COORDS[key][1]};
+  }
   const baseLat=W[wi][1], baseLng=W[wi][2];
-  // إزاحة بسيطة ثابتة حتى لا تتراكب بيوت نفس الولاية
-  const off=((k%5)-2)*0.018 + (wCode%3)*0.004;
-  const off2=((k%3)-1)*0.016;
-  return {lat:baseLat+off, lng:baseLng+off2};
+  const total=(HOST[wCode]||[]).length || 1;
+  const coords=hostCoordsFor(wCode, k, baseLat, baseLng, total);
+  return {lat:coords[0], lng:coords[1]};
 }
 
 function openNearbyHostels(){
@@ -5583,8 +5589,10 @@ function renderNearby(userLat, userLng){
     }).addTo(nearbyMap).bindPopup(isAr?'موقعك':'You are here');
     const bounds=[[userLat,userLng]];
     found.forEach(item=>{
-      const m=L.marker([item.lat,item.lng]).addTo(nearbyMap)
-        .bindPopup(`<b>${hn(item.h)}</b><br>${item.d.toFixed(1)} km`);
+      const mapsUrl=hostMapsUrl(item.h, item.w-1);
+      const telTxt=okP(item.h.p)?item.h.p:'—';
+      const popup=`<div style="text-align:right;font-family:Cairo,sans-serif;min-width:150px"><b>${hn(item.h)}</b><br>${item.d.toFixed(1)} km · ${item.h.pr} دج<br>${telTxt}<br><a href="${mapsUrl}" target="_blank" rel="noopener">${isAr?'فتح الموقع':'Open map'}</a></div>`;
+      const m=L.marker([item.lat,item.lng]).addTo(nearbyMap).bindPopup(popup);
       nearbyMarkers.push(m);
       bounds.push([item.lat,item.lng]);
     });
@@ -5601,14 +5609,17 @@ function renderNearby(userLat, userLng){
   }
   list.innerHTML=found.map(item=>{
     const tel=okP(item.h.p)?item.h.p:'—';
+    const mapsUrl=hostMapsUrl(item.h, item.w-1);
+    const phoneBtn=okP(item.h.p)?`<button class="btn" type="button" onclick="dialPhone('${firstTel(item.h.p)}')"><i class="fa-solid fa-phone"></i> ${isAr?'اتصل':'Call'}</button>`:'';
     return `<div class="nearby-card">
       <span class="ndist"><i class="fa-solid fa-route"></i> ${item.d.toFixed(1)} ${isAr?'كم':'km'}</span>
       <b>${hn(item.h)}</b>
-      <div class="nd">${isAr?'ولاية':'Wilaya'} ${wn(item.w-1)} · ${item.h.pr} ${isAr?'دج/ليلة':'DZD/night'}</div>
+      <div class="nd">${isAr?'ولاية':'Wilaya'} ${wn(item.w-1)} · ${item.h.pr} ${isAr?'دج/ليلة':'DZD/night'}${okP(item.h.p)?' · '+item.h.p:''}</div>
       <div class="nearby-actions">
         <button class="btn" type="button" onclick="openHostDetail(${item.w},${item.k})"><i class="fa-solid fa-circle-info"></i> ${isAr?'التفاصيل':'Details'}</button>
         <button class="btn dark" type="button" onclick="bookHost(${item.w},${item.k})"><i class="fa-solid fa-calendar-check"></i> ${isAr?'احجز':'Book'}</button>
-        ${okP(item.h.p)?`<button class="btn" type="button" onclick="dialPhone('${firstTel(item.h.p)}')"><i class="fa-solid fa-phone"></i> ${isAr?'اتصل':'Call'}</button>`:''}
+        ${phoneBtn}
+        <a class="btn" href="${mapsUrl}" target="_blank" rel="noopener"><i class="fa-solid fa-diamond-turn-right"></i> ${isAr?'الموقع':'Map'}</a>
       </div>
     </div>`;
   }).join('');
