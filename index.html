@@ -1035,10 +1035,11 @@ body.has-offline .app{padding-top:34px}
 .avatar-photo{
   position:absolute;inset:0;
   width:100%;height:100%;
-  object-fit:cover;
-  object-position:center top;
+  object-fit:contain;
+  object-position:center center;
   display:block;
   border-radius:0;
+  background:#0a1f18;
 }
 .avatar-frame.speaking .avatar-photo{
   animation:avatarSpeakPulse 0.9s ease-in-out infinite;
@@ -1057,17 +1058,26 @@ body.has-offline .app{padding-top:34px}
 
 .avatar-frame{
   position:relative;
-  width:100%;
-  max-width:220px;
+  width:min(88%, 260px);
+  max-width:260px;
   margin:0 auto 14px;
-  aspect-ratio:1/1.05;
-  border-radius:24px;
+  aspect-ratio:3/4;
+  border-radius:18px;
   overflow:hidden;
-  border:2.5px solid var(--gold);
-  box-shadow:0 12px 28px rgba(3,46,36,.18), inset 0 0 0 1px rgba(255,255,255,.25);
+  border:2px solid var(--gold);
+  box-shadow:0 10px 22px rgba(3,46,36,.16);
   background:#0a1f18;
+  padding:0;
+  line-height:0;
+}
+.avatar-label{display:none!important;
+  background:rgba(3,30,24,.72)!important;
+  color:#f5e6a8!important;
+  font-weight:800!important;
+  text-shadow:0 1px 3px rgba(0,0,0,.6);
 }
 .avatar-frame::before{
+  display:none;
   content:"";
   position:absolute;inset:8px;
   border-radius:18px;
@@ -1087,7 +1097,7 @@ body.has-offline .app{padding-top:34px}
   0%,100%{filter:brightness(1)}
   50%{filter:brightness(1.08)}
 }
-.avatar-label{
+.avatar-label{display:none!important;
   position:absolute;bottom:8px;left:50%;transform:translateX(-50%);
   z-index:6;padding:3px 12px;border-radius:999px;
   background:rgba(3,46,36,.82);border:1px solid rgba(230,201,120,.55);
@@ -2134,8 +2144,8 @@ html, body{
     <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px"><div style="width:48px;height:48px;border-radius:50%;background:var(--gg);display:grid;place-items:center;font-size:1.3rem;color:var(--e9)"><i class="fa-solid fa-robot"></i></div><div><b data-t="asTitle">المساعد الذكي</b><small data-t="asSub" style="display:block;color:var(--muted)">اسألني عن أي ولاية، بيت شباب، مدير، أسعار أو أرقام — بالصوت أو الكتابة</small></div></div>
 
     <div class="avatar-frame" id="assistantAvatar" aria-hidden="true">
-      <img class="avatar-photo" id="avatarPhoto" src="https://lh3.googleusercontent.com/d/1XPqYEVBMO_95gcggwqqPVcJUslFDrrNX" alt="المساعد الذكي" loading="lazy">
-      <div class="avatar-label" id="avatarLabel">المساعد الذكي</div>
+      <img class="avatar-photo" id="avatarPhoto" src="https://lh3.googleusercontent.com/d/1ei8q5T4-H6mhAavceV5IYFZtHeaMMKtg" alt="المساعد الذكي" loading="lazy">
+      
     </div>
 
     <div class="chat-voice-bar">
@@ -5108,10 +5118,20 @@ function setAvatarState(state){
   if(state==='speaking') av.classList.add('speaking');
   if(state==='listening') av.classList.add('listening');
   if(lab){
-    if(state==='speaking') lab.textContent = 'يتحدّث...';
-    else if(state==='listening') lab.textContent = 'يستمع...';
-    else lab.textContent = 'المساعد الذكي';
+    // التسمية مخفية — لا حاجة لتحديث النص
   }
+}
+
+
+function greetNazimAssistant(){
+  try{ ensureVoices(); }catch(e){}
+  const msg = (lang==='ar')
+    ? 'أنا نزيم، مساعدك الذكي. مرحباً'
+    : 'I am Nazim, your smart assistant. Welcome';
+  // ترحيب مرة عند كل فتح للصفحة
+  setTimeout(function(){
+    try{ speakAssistantText(msg, true); }catch(e){}
+  }, 350);
 }
 
 function stopAssistantSpeech(){
@@ -5144,29 +5164,34 @@ function pickBestArabicVoice(){
   if(!window.speechSynthesis) return null;
   const voices = speechSynthesis.getVoices() || [];
   if(!voices.length) return null;
-  const preferNames = [
-    'Google العربية', 'Google العربية 1', 'Google Arabic',
-    'Microsoft Hoda', 'Microsoft Naayf', 'Microsoft Amina', 'Microsoft Zariyah',
-    'Majed', 'Maged', 'Laila', 'Tarik', 'Salma', 'Samira'
+  // أصوات رجالية عربية مفضلة
+  const malePrefer = [
+    'Microsoft Naayf', 'Naayf', 'Nayef',
+    'Microsoft Omar', 'Omar',
+    'Maged', 'Majed', 'Tarik', 'Tarek',
+    'Google العربية', 'Google Arabic',
+    'Microsoft Hamed', 'Hamed'
   ];
+  // أصوات نسائية نتجنبها إن وُجد بديل رجالي
+  const femaleRe = /hoda|amina|zariyah|laila|salma|samira|sara|female|woman|نسائ/i;
   const ar = voices.filter(v =>
     (v.lang || '').toLowerCase().startsWith('ar') ||
-    /arab|hoda|naayf|amina|zariyah|maged|majed|laila|tarik|salma|samira/i.test(v.name||'')
+    /arab|naayf|nayef|omar|maged|majed|tarik|tarek|hamed|hoda|amina/i.test(v.name||'')
   );
-  // أولوية ar-DZ ثم ar-SA ثم ar-EG ثم أي عربي
-  const byLang = (code)=> ar.find(v => (v.lang||'').toLowerCase().startsWith(code));
-  if(byLang('ar-dz')) return byLang('ar-dz');
-  if(byLang('ar-sa')) return byLang('ar-sa');
-  if(byLang('ar-eg')) return byLang('ar-eg');
-  for(const name of preferNames){
-    const hit = ar.find(v => (v.name||'').toLowerCase().includes(name.toLowerCase()));
+  const maleAr = ar.filter(v => !femaleRe.test(v.name||''));
+  const pool = maleAr.length ? maleAr : ar;
+  for(const name of malePrefer){
+    const hit = pool.find(v => (v.name||'').toLowerCase().includes(name.toLowerCase()));
     if(hit) return hit;
   }
-  if(ar.length){
-    const local = ar.find(v => v.localService);
-    return local || ar[0];
+  const byLang = (list, code)=> list.find(v => (v.lang||'').toLowerCase().startsWith(code));
+  if(byLang(pool,'ar-dz')) return byLang(pool,'ar-dz');
+  if(byLang(pool,'ar-sa')) return byLang(pool,'ar-sa');
+  if(byLang(pool,'ar-eg')) return byLang(pool,'ar-eg');
+  if(pool.length){
+    const local = pool.find(v => v.localService);
+    return local || pool[0];
   }
-  // بدون عربي: لا نرجع صوت إنجليزي حتى لا تُقرأ الإجابة بالإنجليزية
   return null;
 }
 
@@ -5205,9 +5230,9 @@ function speakAssistantText(text, force){
       u.lang = _preferredVoice.lang;
     }
   }
-  // إيقاع أقرب للصوت البشري
-  u.rate = 0.9;
-  u.pitch = 1.0;
+  // صوت رجالي أوضح
+  u.rate = 0.92;
+  u.pitch = 0.82;
   u.volume = 1;
   u.onstart = ()=>{ setVoiceStatus('جاري قراءة الإجابة...','speaking'); try{ setAvatarState('speaking'); }catch(e){} };
   u.onend = ()=>{ setVoiceStatus(''); try{ setAvatarState('idle'); }catch(e){} };
@@ -5555,6 +5580,7 @@ async function submitSuggestions(e){
       _open(id, iconHtml);
       if(id==='pActivities') try{renderActivities()}catch(e){}
       if(id==='pSuggestions') try{initSuggestionsForm()}catch(e){}
+      if(id==='pAssistant') try{ greetNazimAssistant(); }catch(e){}
     };
     window.openSub._actHook=true;
   }
