@@ -1976,6 +1976,43 @@ html, body{
     url('https://lh3.googleusercontent.com/d/1_E4vPGbCpmLzI7mdYXNull-UTmaysdUf') center/cover no-repeat !important;
 }
 
+
+.nearby-host-marker{
+  width:48px;height:48px;border-radius:50%;
+  border:2.5px solid #c9a24b;
+  box-shadow:0 4px 12px rgba(0,0,0,.35),0 0 0 3px rgba(201,162,75,.2);
+  overflow:hidden;background:#0a2e24;
+}
+.nearby-host-marker img{
+  width:100%;height:100%;object-fit:cover;display:block;
+}
+
+
+/* أيقونة سجل الاقتراحات تملأ الدائرة */
+.service .ri img{
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+  object-position:center!important;
+  display:block!important;
+  border-radius:50%;
+}
+#ico_pSuggestions,
+#ico_pSuggestions.head-icon-box{
+  border-radius:50%!important;
+  overflow:hidden!important;
+  padding:0!important;
+  background:#0a2e24!important;
+}
+#ico_pSuggestions img{
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+  object-position:center!important;
+  display:block!important;
+  border-radius:50%;
+}
+
 </style>
 </head>
 <body>
@@ -2506,7 +2543,7 @@ html, body{
   </div>
 </div>
 <div class="sub" id="pSuggestions">
-  <div class="sub-head"><div class="sub-title"><span class="head-icon-box" id="ico_pSuggestions"><img src="https://lh3.googleusercontent.com/d/1pQldFgUJ-lyXE4alOG37KorJTVieCVkr" alt="" loading="lazy"/></span><span>سجل الاقتراحات</span></div><div class="ib" onclick="closeSubs()"><i class="fa-solid fa-xmark"></i></div></div>
+  <div class="sub-head"><div class="sub-title"><span class="head-icon-box" id="ico_pSuggestions" style="border-radius:50%;overflow:hidden;padding:0"><img src="https://lh3.googleusercontent.com/d/1rJaiT4WRzJ3bSY7L95VYvxLy8VyVuZVZ" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;border-radius:50%"/></span><span>سجل الاقتراحات</span></div><div class="ib" onclick="closeSubs()"><i class="fa-solid fa-xmark"></i></div></div>
   <div class="sub-body">
     <form class="card" id="suggestionsForm" onsubmit="submitSuggestions(event)">
       <div class="fg"><label>الاسم</label><input id="sugFirst" required placeholder="الاسم"></div>
@@ -3030,13 +3067,13 @@ const HOST={
     H('بيت الشباب غوفي','Ghoufi','06.71.13.66.47',45,9,'batna6@gmail.com')
   ],
   6:[
-    H('بيت الشباب تيشي','Tichy','034.81.66.86',50,10,'bejaia1@gmail.com'),
-    H('بيت الشباب أدكار','Adekar','034.86.31.95',45,9,'bejaia2@gmail.com'),
-    H('بيت الشباب أقبو','Akbou','07.94.16.64.72',50,10,'bejaia3@gmail.com'),
-    H('بيت الشباب الأخوة سوماري','Soumari Brothers','034.22.97.64',60,12,'bejaia4@gmail.com'),
-    H('بيت الشباب محمد بوضياف - أوقاس','Mohamed Boudiaf - Aokas','—',50,10,''),
-    H('بيت الشباب أوزلاقن','Ouzellaguen','—',50,10,''),
-    H('بيت الشباب بوهراوة أعمر - سوق الإثنين','Bouhraoua - Souk El Tenine','—',50,10,''),
+    H('بيت الشباب تيشي','Tichy','034.81.66.86',50,10,'bejaia1@gmail.com','',LG,500,'','',null,'https://maps.app.goo.gl/dMnovDJ1wLxh5Vh67'),
+    H('بيت الشباب أدكار','Adekar','034.86.31.95',45,9,'bejaia2@gmail.com','',LG,500,'','',null,'https://maps.app.goo.gl/yp1LdpYr8W6DYa8s9'),
+    H('بيت الشباب أقبو','Akbou','07.94.16.64.72',50,10,'bejaia3@gmail.com','',LG,500,'','',null,'https://maps.app.goo.gl/mJwKqEZ4ZYJWB6Ai6'),
+    H('بيت الشباب الأخوة سوماري','Soumari Brothers','034.22.97.64',60,12,'bejaia4@gmail.com','',LG,500,'','',null,'https://share.google/Yg3eqztIXnwDZvegQ'),
+    H('بيت الشباب محمد بوضياف - أوقاس','Mohamed Boudiaf - Aokas','034.12.96.66',50,10,'','',LG,500,'','',null,'https://maps.app.goo.gl/HYCHeW1p2AGFxLNX7'),
+    H('بيت الشباب أوزلاقن','Ouzellaguen','044.21.29.12',50,10,'','',LG,500,'','',null,'https://maps.app.goo.gl/RnJtiukxVZGMno6w9'),
+    H('بيت الشباب بوهراوة أعمر - سوق الإثنين','Bouhraoua - Souk El Tenine','034.09.36.23',50,10,'','',LG,500,'','',null,'https://maps.app.goo.gl/9SrzUogrKRisLDsN8'),
   ],
   7:[
     H('بيت الشباب سيدي عقبة','Sidi Okba','07.99.99.67.74',50,10,'biskra1@gmail.com'),
@@ -3168,14 +3205,15 @@ const HOST={
     H('بيت الشباب حاسي مسعود','Hassi Messaoud','029.74.54.97 / 029.73.45.45',45,9,'ouargla2@gmail.com')
   ],
   31:[
-    H('بيت الشباب بلقايد - بئر الجير','Belgaid - Bir El Djir','0666482040',50,10,'oran1@mjeunesse.gov.dz','',IMG_BELGAID,500,IMG_BELGAID,''),
-    H('بيت الشباب رأس فلكون - عين الترك','Ras El Falcon - Ain El Turck','0656217708',45,9,'oran2@mjeunesse.gov.dz','',LG,500,'https://eldjoumhouria.dz/media/articles/3/88855912116.webp',''),
-    H('بيت الشباب المجاهد بلقاضي الطاهر - إيسطو','Belkadi El Taher - Ex-Istou','0663965306',50,10,'oran3@mjeunesse.gov.dz','',LG,500,'https://www.vitaminedz.com/articles/7333/7333317.jpg',''),
-    H('بيت الشباب الصديقية','Sedikia','07.70.45.80.73 / 041.25.31.53',50,10,'oran4@mjeunesse.gov.dz','',LG,500,'https://www.vitaminedz.com/articles/7333/7333317.jpg',''),
-    H('بيت الشباب 50 سرير مارفال','Maraval (50 Beds)','0794550051',50,10,'oran5@mjeunesse.gov.dz','',LG,500,'https://www.vitaminedz.com/articles/7333/7333318.jpg',''),
-    H('بيت الشباب المجاهد جيلاتي ابراهيم - واد تليلات','Gelati Ibrahim - Oued Tlelat','0667570246',50,10,'oran6@mjeunesse.gov.dz','',LG,500,'https://www.vitaminedz.com/articles/7333/7333317.jpg',''),
+    H('بيت الشباب بلقايد - بئر الجير','Belgaid - Bir El Djir','06.66.48.20.40',50,10,'oran1@mjeunesse.gov.dz','',IMG_BELGAID,500,IMG_BELGAID,'',null,'https://maps.app.goo.gl/jYCRRWS63wd4MXUbA'),
+    H('بيت الشباب زيتوني مستورة','Zitouni Mastoura','06.56.21.77.08',45,9,'oran2@mjeunesse.gov.dz','',LG,500,'https://eldjoumhouria.dz/media/articles/3/88855912116.webp','',null,'https://maps.app.goo.gl/rxHWMjS7c7jDL3ri8'),
+    H('بيت الشباب المجاهد بلقاضي الطاهر','Belkadi Tahar','06.63.96.53.06',50,10,'oran3@mjeunesse.gov.dz','',LG,500,'https://www.vitaminedz.com/articles/7333/7333317.jpg','',null,'https://maps.app.goo.gl/FcPKByWnPEPp58wQ8'),
+    H('بيت الشباب الصديقية','Sedikia','0770.45.80.73',50,10,'oran4@mjeunesse.gov.dz','',LG,500,'https://www.vitaminedz.com/articles/7333/7333317.jpg','',null,'https://maps.app.goo.gl/1GLrensZm3XHvqSn8'),
+    H('بيت الشباب مارافال','Maraval','0794.55.00.51',50,10,'oran5@mjeunesse.gov.dz','',LG,500,'https://www.vitaminedz.com/articles/7333/7333318.jpg','',null,'https://maps.app.goo.gl/xotuu6bMg6WdrLYh8'),
+    H('بيت الشباب وادي تليلات','Oued Tlelat','06.67.57.02.46',50,10,'oran6@mjeunesse.gov.dz','',LG,500,'https://www.vitaminedz.com/articles/7333/7333317.jpg','',null,'https://maps.app.goo.gl/6Ae7bnLPjfPrcWeE8'),
     H('مخيم الشباب لامادراغ','Lamadrague Youth Camp','0798750746',60,12,'oran7@mjeunesse.gov.dz','',LG,500,'https://a0.muscache.com/im/pictures/928cec69-27ab-41e8-a082-80d4093bfbb0.jpg',''),
-    H('مخيم الشباب مرسى الحجاج','Mers El Hadjadj Youth Camp','0552087810',60,12,'oran8@mjeunesse.gov.dz','',LG,500,'https://a0.muscache.com/im/pictures/928cec69-27ab-41e8-a082-80d4093bfbb0.jpg',''),],
+    H('مخيم الشباب مرسى الحجاج','Mers El Hadjadj Youth Camp','0552087810',60,12,'oran8@mjeunesse.gov.dz','',LG,500,'https://a0.muscache.com/im/pictures/928cec69-27ab-41e8-a082-80d4093bfbb0.jpg',''),
+  ],
   32:[
     H('بيت الشباب ساحة الشهداء الستة','Six Martyrs Square','049.71.41.12',40,8,'elbayadh1@gmail.com'),
     H('بيت الشباب بوقطب','Bougtob','049.62.30.68',45,9,'elbayadh2@gmail.com'),
@@ -3559,6 +3597,18 @@ function setLang(l){
   try{updateHeaderDate()}catch(e){}
   updateSettingsUI();
   try{renderActivities()}catch(e){}
+  // تحديث أسماء الولايات في الخريطة حسب اللغة
+  try{
+    const prev = (typeof pickIdx==='number') ? pickIdx : null;
+    setupMapSelect();
+    if(prev!==null && prev!==undefined && $('mapSel')){
+      $('mapSel').value = String(prev);
+      if($('pickName')){
+        $('pickName').innerHTML = wn(prev)+'<small>'+((HOST[prev+1]||[]).length)+' '+t().hw+'</small>';
+      }
+    }
+    if(typeof refreshMarkers==='function') refreshMarkers();
+  }catch(e){}
 }
 
 function applyLang(){
@@ -3627,7 +3677,7 @@ const SV=[
   ['fa-calendar-check',iconHtml=>openBook(iconHtml),IMG('1wTdIX-xvB284RsivC2pMU_BA0wBVQEgT')],
   ['fa-star',iconHtml=>openSub('pRating',iconHtml),IMG('1ChQSl9JCfO7lpQk14rceftjcpWfy0YHI')],
   ['fa-people-group',iconHtml=>openSub('pActivities',iconHtml),'https://lh3.googleusercontent.com/d/1_tiMSwr7fbPHEBEXjAQOV_pwCfwFID5D'],
-  ['fa-lightbulb',iconHtml=>{openSub('pSuggestions',iconHtml);initSuggestionsForm()},'https://lh3.googleusercontent.com/d/1pQldFgUJ-lyXE4alOG37KorJTVieCVkr'],
+  ['fa-lightbulb',iconHtml=>{openSub('pSuggestions',iconHtml);initSuggestionsForm()},'https://lh3.googleusercontent.com/d/1rJaiT4WRzJ3bSY7L95VYvxLy8VyVuZVZ'],
   ['fa-monument',iconHtml=>openTourism(iconHtml),IMG('16T4fT1INZSvtknp_Df0tQV_WuIdOL3ka')],
   ['fa-phone-volume',iconHtml=>{openSub('pNums',iconHtml);renderNums()},IMG('1ICy7g6mBlS7CuuJava5EViR8KeimUBHy')],
   ['fa-cloud-sun',iconHtml=>{openSub('pWeather',iconHtml);initWeather()},IMG('1N-t0PU8TcqZsdqUc4vd1V3Id2HdplC4B')],
@@ -3935,7 +3985,10 @@ function openMap(){
 function mapPan(dx,dy){if(map)map.panBy([dx,dy])}
 function setupMapSelect(){
   const sel=$('mapSel');
+  if(!sel) return;
+  const keep = sel.value;
   sel.innerHTML=`<option value="">${t().mapSel}</option>`+W.map((w,i)=>`<option value="${i}">${num(i)} - ${wn(i)}${HOST[i+1]?' ('+HOST[i+1].length+')':''}</option>`).join('');
+  if(keep!=='') sel.value = keep;
   sel.onchange=e=>{
     if(e.target.value==='')return;
     pickIdx=+e.target.value;
@@ -3943,6 +3996,12 @@ function setupMapSelect(){
     $('pickName').innerHTML=`${wn(pickIdx)}<small>${(HOST[pickIdx+1]||[]).length} ${t().hw}</small>`;
     $('pick').classList.add('on');
   };
+  // إن كانت هناك ولاية مختارة حدّث اسمها المعروض
+  if(sel.value!=='' && $('pickName')){
+    const i=+sel.value;
+    pickIdx=i;
+    $('pickName').innerHTML=`${wn(i)}<small>${(HOST[i+1]||[]).length} ${t().hw}</small>`;
+  }
 }
 const mkIcon=i=>L.divIcon({className:'',html:`<div class="mp${HOST[i+1]?' has':''}"><b>${num(i)}</b><span>${wn(i)}</span></div>`,iconSize:[0,0]});
 function refreshMarkers(){markers.forEach((m,i)=>m.setIcon(mkIcon(i)))}
@@ -4076,7 +4135,7 @@ const HOST_COORDS = {
   '1-3': [27.2300, -0.2000], '1-4': [26.7167, 0.1667], '1-5': [26.9667, 1.0833],
   '5-0': [35.5559, 6.1741], '5-1': [35.2500, 6.3500], '5-2': [35.5550, 6.1800],
   '5-3': [35.5500, 5.6167], '5-4': [35.6500, 6.6500], '5-5': [35.0500, 6.1500],
-  '6-0': [36.6667, 5.1000], '6-1': [36.7000, 4.7000], '6-2': [36.4667, 4.5333], '6-3': [36.7500, 5.0833],
+  '6-0': [36.7167, 5.2000], '6-1': [36.7000, 4.7000], '6-2': [36.4667, 4.5333], '6-3': [36.7500, 5.0833], '6-4': [36.6333, 5.2500], '6-5': [36.5500, 4.6500], '6-6': [36.6167, 5.3167],
   '9-0': [36.4700, 2.8300], '9-1': [36.4667, 2.6167], '9-2': [36.4500, 2.8500], '9-3': [36.5167, 3.0833],
   '13-0': [34.9000, -1.0333], '13-1': [35.0000, -1.7500], '13-2': [34.8800, -1.3200], '13-3': [34.8500, -1.7333],
   '15-0': [36.6833, 4.2167], '15-1': [36.9000, 4.4167],
@@ -5576,23 +5635,32 @@ function renderNearby(userLat, userLng){
       ? (found.length?`تم العثور على ${found.length} بيت شباب ضمن ${MAX_KM} كم من موقعك.`:`لا توجد بيوت شباب مسجّلة ضمن ${MAX_KM} كم من موقعك الحالي.`)
       : (found.length?`Found ${found.length} hostel(s) within ${MAX_KM} km.`:`No registered hostels within ${MAX_KM} km.`);
   }
-  // map
+  // map — قمر صناعي + علامات دائرية بصور البيوت
   try{
     if(nearbyMap){ nearbyMap.remove(); nearbyMap=null; }
     nearbyMarkers=[];
     nearbyMap=L.map('nearbyMap',{zoomControl:true}).setView([userLat,userLng], found.length?10:7);
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
-      maxZoom:18, attribution:'© OpenStreetMap'
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{
+      maxZoom:19, attribution:'© Esri'
     }).addTo(nearbyMap);
     userMarker=L.circleMarker([userLat,userLng],{
-      radius:10, color:'#c9a24b', weight:3, fillColor:'#0d9488', fillOpacity:0.9
+      radius:10, color:'#f0d98c', weight:3, fillColor:'#0d9488', fillOpacity:0.95
     }).addTo(nearbyMap).bindPopup(isAr?'موقعك':'You are here');
     const bounds=[[userLat,userLng]];
+    const logoFallback='https://lh3.googleusercontent.com/d/1VVQuCHwJKsZEE58vOxnoUd-jVbXeNotI';
     found.forEach(item=>{
       const mapsUrl=hostMapsUrl(item.h, item.w-1);
       const telTxt=okP(item.h.p)?item.h.p:'—';
+      const imgSrc=(item.h.photo||item.h.logo||logoFallback);
       const popup=`<div style="text-align:right;font-family:Cairo,sans-serif;min-width:150px"><b>${hn(item.h)}</b><br>${item.d.toFixed(1)} km · ${item.h.pr} دج<br>${telTxt}<br><a href="${mapsUrl}" target="_blank" rel="noopener">${isAr?'فتح الموقع':'Open map'}</a></div>`;
-      const m=L.marker([item.lat,item.lng]).addTo(nearbyMap).bindPopup(popup);
+      const icon=L.divIcon({
+        className:'',
+        html:'<div class="nearby-host-marker"><img src="'+imgSrc+'" alt="" onerror="this.src=\''+logoFallback+'\'"/></div>',
+        iconSize:[48,48],
+        iconAnchor:[24,24],
+        popupAnchor:[0,-26]
+      });
+      const m=L.marker([item.lat,item.lng],{icon:icon}).addTo(nearbyMap).bindPopup(popup);
       nearbyMarkers.push(m);
       bounds.push([item.lat,item.lng]);
     });
