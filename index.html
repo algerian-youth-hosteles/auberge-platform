@@ -5155,18 +5155,34 @@ function setAvatarState(state){
 }
 
 
+const NAZIM_GREET_AUDIO = 'https://drive.google.com/uc?export=download&id=1EpDXxcbuQytrToQQ1pFoHlEElUXGgPyU';
+let _nazimAudio = null;
+
 function greetNazimAssistant(){
-  try{ ensureVoices(); }catch(e){}
-  const msg = (lang==='ar')
-    ? 'أنا نازيم مساعدك الذكي في بيوت الشباب الجزائرية. يمكنك كتابة اسم أي ولاية أو اسم أي بيت شباب وسأعرض لك كل معلوماته مباشرة.'
-    : 'I am Nazim, your smart assistant for Algerian Youth Hostels. You can type any wilaya or hostel name and I will show you all its details.';
-  setTimeout(function(){
-    try{ speakAssistantText(msg, true); }catch(e){}
-  }, 350);
+  try{ if(window.speechSynthesis) speechSynthesis.cancel(); }catch(e){}
+  try{
+    if(_nazimAudio){ try{ _nazimAudio.pause(); }catch(e){} _nazimAudio = null; }
+    const a = new Audio(NAZIM_GREET_AUDIO);
+    a.preload = 'auto';
+    a.volume = 1;
+    _nazimAudio = a;
+    setVoiceStatus(lang==='ar'?'جاري الترحيب...':'Greeting...','speaking');
+    try{ setAvatarState('speaking'); }catch(e){}
+    a.onended = function(){ setVoiceStatus(''); try{ setAvatarState('idle'); }catch(e){} };
+    a.onerror = function(){ setVoiceStatus(''); try{ setAvatarState('idle'); }catch(e){} };
+    const p = a.play();
+    if(p && typeof p.catch==='function'){
+      p.catch(function(){ setTimeout(function(){ try{ a.play(); }catch(e){} }, 150); });
+    }
+  }catch(e){
+    setVoiceStatus('');
+    try{ setAvatarState('idle'); }catch(x){}
+  }
 }
 
 function stopAssistantSpeech(){
   try{ if(window.speechSynthesis) speechSynthesis.cancel(); }catch(e){}
+  try{ if(_nazimAudio){ _nazimAudio.pause(); _nazimAudio.currentTime=0; } }catch(e){}
   setVoiceStatus('');
   try{ setAvatarState('idle'); }catch(e){}
 }
