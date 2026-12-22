@@ -6227,11 +6227,14 @@ function init(){
   if(dr){try{dr.inert=true}catch(e){}}
   try{updateHeaderThemeBtn();updateSettingsUI()}catch(e){}
   setTimeout(()=>$('splash').classList.add('hidden'),5000);
-  $('splash').onclick=()=>$('splash').classList.add('hidden');
+ $('splash').onclick=()=>$('splash').classList.add('hidden');
 }
 init();
+</script>
+<script>
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js").catch(() => {});
   }
+</script>
 </body>
 </html>
