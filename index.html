@@ -3110,8 +3110,7 @@ const HOST={
   ],
   11:[
     H('بيت الشباب تافسيت','Tafassit','029.32.30.48',50,10,'tamanrasset1@gmail.com'),
-    H('بيت الشباب 20 أوت 55','20 Aout 55','029.34.71.97',50,10,'tamanrasset2@gmail.com'),
-    H('بيت الشباب عين صالح','In Salah','029.36.49.01',45,9,'insalah@gmail.com','هدي عمار',LG,500,'','Hadi Amar')
+    H('بيت الشباب 20 أوت 55','20 Aout 55','029.34.71.97',50,10,'tamanrasset2@gmail.com')
   ],
   12:[
     H('بيت الشباب تبسة','Tebessa','07.71.17.05.81',50,10,'tebessa@gmail.com','حسان الدين علية',LG,500,'','Hassan Eddine Alia')
@@ -3165,7 +3164,7 @@ const HOST={
   ],
   21:[
     H('بيت الشباب فلفلة','Felfla','038.93.94.62',40,8,'skikda1@gmail.com','ناموس محمد',LG,500,'','Namous Mohamed'),
-    H('بيت الشباب كولو','Collo','038.90.56.99',45,9,'skikda2@gmail.com'),
+    H('بيت الشباب القل','collo','038.90.56.99',45,9,'skikda2@gmail.com'),
     H('بيت الشباب سكيكدة','Skikda','038.75.47.46',50,10,'skikda3@gmail.com','طاوطاو عبد الرزاق',LG,500,'','Taotao Abdelrazak')
   ],
   22:[
@@ -3197,7 +3196,7 @@ const HOST={
   26:[
     H('بيت الشباب تابلاط مهيس رمضان','Tablat','025.71.13.98',40,8,'medea1@gmail.com'),
     H('بيت الشباب جواب - المدية','Djouab','0697069556',45,9,'medea2@gmail.com'),
-    H('بيت الشباب بن شيكاو','Ben Chicao','—',52,10,''),
+    H('بيت الشباب بن شيكاو','Ben Chicao','0770414702',52,10,''),
   ],
   27:[
     H('بيت الشباب مستغانم','Mostaganem','0552601076',50,10,'mostaganem1@gmail.com','أكحل هواري',LG,500,'','Akhal Houari'),
@@ -3313,7 +3312,6 @@ const HOST={
     H('بيت الشباب بوهراوة','Bouhraoua','029.25.94.36',50,10,'','','https://lh3.googleusercontent.com/d/15PvvRaYiVQUkHpxBVB8gwH3Ywd_UgAOc',500,'https://lh3.googleusercontent.com/d/15PvvRaYiVQUkHpxBVB8gwH3Ywd_UgAOc','',null,'https://maps.app.goo.gl/gbC4JJd2E7BEpjFdA'),
     H('بيت الشباب متليلي','Metlili','029.29.48.19',50,10,'','','https://lh3.googleusercontent.com/d/159vYmYiLimqUYCRj-Pw-oAij2D2eLY0-',500,'https://lh3.googleusercontent.com/d/159vYmYiLimqUYCRj-Pw-oAij2D2eLY0-','',null,'https://maps.app.goo.gl/vJjDfwKYcwH2rwtW7'),
     H('بيت الشباب ضاية بن ضحوة','Dayet Ben Dahoua','0554.61.10.36',50,10,'','','https://lh3.googleusercontent.com/d/1ijRJEkohswyQxcKaBqjLXT4TuhhrHayn',500,'https://lh3.googleusercontent.com/d/1ijRJEkohswyQxcKaBqjLXT4TuhhrHayn','',null,'https://maps.app.goo.gl/PQMrUXhvT8mF9viA7'),
-    H('بيت الشباب القرارة','Guerrara','06.74.00.82.93',45,9,'ghardaia2@gmail.com','رقاب عيسى',LG,500,'','Regab Aissa'),
   ],
   48:[
     H('بيت الشباب غليزان','Relizane','—',40,8,'relizane@gmail.com'),
@@ -6227,7 +6225,11 @@ function init(){
   if(dr){try{dr.inert=true}catch(e){}}
   try{updateHeaderThemeBtn();updateSettingsUI()}catch(e){}
   setTimeout(()=>$('splash').classList.add('hidden'),5000);
- $('splash').onclick=()=>$('splash').classList.add('hidden');
+  $('splash').onclick=()=>$('splash').classList.add('hidden');
+}
+init();
+</script>
+$('splash').onclick=()=>$('splash').classList.add('hidden');
 }
 init();
 </script>
