@@ -2942,6 +2942,7 @@ html, body{
 <script>
 const $=id=>document.getElementById(id);
 const FORMSPREE_ENDPOINT='https://formspree.io/f/mlgprylz';
+const RATING_ENDPOINT='https://script.google.com/macros/s/AKfycbyCKYStHbzJwvAn-RUX5X5V6odKv09PiaRMzcnMfO5aH_5FS612DtRubJFhhR5WloRL/exec';
 let currentWebviewUrl='';
 let previousSubId='pDigital';
 
@@ -4844,9 +4845,11 @@ async function submitRating(e){
 
   try{
     if(!isOnline()){alert((t().offlineNeed||'يتطلب اتصالًا بالإنترنت'));return;}
-    await fetch(FORMSPREE_ENDPOINT,{
+    // إرسال التقييم إلى Google Apps Script
+    await fetch(RATING_ENDPOINT,{
       method:'POST',
-      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      mode:'no-cors',
+      headers:{'Content-Type':'text/plain;charset=utf-8'},
       body:JSON.stringify(payload)
     });
   }catch(err){}finally{
@@ -6375,7 +6378,5 @@ init();
     navigator.serviceWorker.register("./sw.js").catch(() => {});
   }
 </script>
-</body>
-</html>
 </body>
 </html>
